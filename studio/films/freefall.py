@@ -52,5 +52,5 @@ def score(path):
 
 FILM = dict(shots=shots, score=score, titles=[
  dict(text='FREEFALL', at=N[5]+20, len=80, size=250, wdth=125, wght=300, track=22, y=.72, drift=.03, out=18, **{'in': 14}),
- dict(text='Orion returns from the Moon', at=30, len=70, size=34, wdth=100, wght=500, y=.22, out=16, **{'in': 16}),
+ dict(text='Orion returns from the Moon', at=30, len=70, size=34, wdth=100, wght=500, y=.12, out=16, **{'in': 16}),
 ])

@@ -30,4 +30,4 @@ def score(path):
 
 FILM = dict(shots=shots, score=score, grain=4.5, titles=[
  dict(text='OVERVIEW', at=60, len=90, size=210, wdth=100, wght=200, track=70, y=.24, drift=.03, out=30, **{'in': 28}),
- dict(text='Every human story, one frame', at=N[7]+60, len=90, size=36, wdth=100, wght=500, y=.24, out=24, **{'in': 20})])
+ dict(text='Every human story, one frame', at=N[7]+60, len=90, size=36, wdth=100, wght=500, y=.93, out=24, **{'in': 20})])
