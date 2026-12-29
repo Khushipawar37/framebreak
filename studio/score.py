@@ -139,6 +139,6 @@ def score():
 def write(x, path, lufs=-14):
     pipe = lambda *o: subprocess.run([FF, '-hide_banner', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', *o], input=(x.T*.7).astype(np.float32).tobytes(), capture_output=True, check=True).stderr.decode()
     i = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', pipe('-af', 'ebur128', '-f', 'null', '-'))[-1])
-    pipe('-af', f'volume={lufs-i:.2f}dB,alimiter=limit=0.79:attack=2:release=50:level=0', '-ar', str(SR), path)
+    pipe('-af', f'volume={lufs-i:.2f}dB,aresample=192000,alimiter=limit=0.80:attack=2:release=50:level=0,aresample=48000', '-ar', str(SR), path)
 
 if __name__ == '__main__': write(score(), f'{WORK}/score.wav')

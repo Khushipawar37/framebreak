@@ -1,4 +1,4 @@
-"""Room 1, Pins. Every bounce sends a wave through eight hundred soft pins."""
+"""Room 1, Pins. Every bounce sends a wave through a thousand soft pins."""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from stage import *
 

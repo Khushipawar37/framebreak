@@ -19,7 +19,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .room .pic{position:relative;overflow:hidden;min-height:0}
 .room video,.room img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .room .cap{display:grid;grid-template-columns:auto minmax(0,34ch) auto;gap:clamp(16px,4vw,64px);align-items:center;justify-content:space-between;padding:clamp(14px,2.2vh,26px) var(--pad);min-height:clamp(120px,19vh,190px)}
-.room h2{font-size:clamp(3.4rem,10.5vw,9.5rem)}
+.room h2{font-size:clamp(3.4rem,10.5vw,9.5rem)}.room p{font-size:clamp(1rem,1.35vw,1.3rem);line-height:1.35;font-weight:600}
 .room .btn{background:var(--t);color:var(--c)}
 #ball{position:absolute;left:50%;top:44%;width:100px;height:100px;margin:-50px;border-radius:50%;background:var(--red);transform:scale(0);will-change:transform}
 #intro{position:absolute;inset:0;padding:var(--pad);display:flex;flex-direction:column;justify-content:space-between;gap:24px;color:var(--paper);will-change:opacity,transform}
@@ -49,7 +49,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #facts b{font-weight:900;font-stretch:112%;font-size:clamp(1.5rem,3vw,2.6rem);letter-spacing:-.03em;line-height:1}
 #end{background:var(--red);color:var(--paper);padding:clamp(72px,12vw,170px) var(--pad) 32px}
 #end h2{font-size:clamp(5rem,21vw,23rem);margin-left:-.05em}
-#end p{font-size:clamp(1.15rem,1.7vw,1.5rem);margin:28px 0 32px;max-width:32ch}
+#end p{font-size:clamp(1.15rem,1.7vw,1.5rem);margin:clamp(28px,5vw,80px) 0 32px;max-width:32ch}
 #end .btn{background:var(--paper);color:var(--red);font-size:1.15rem}
 footer{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;margin-top:clamp(80px,12vw,180px)}
 footer a{color:inherit;font-weight:700;text-underline-offset:.2em}
@@ -66,7 +66,9 @@ footer a{color:inherit;font-weight:700;text-underline-offset:.2em}
 
 @media(max-width:760px){
   .room .cap{grid-template-columns:1fr auto;gap:8px 16px;padding-bottom:22px}.room .cap p{grid-column:1/-1;grid-row:2}
-  .room h2{font-size:clamp(3.2rem,18vw,6rem)}
+  .room h2{font-size:clamp(3.2rem,18vw,6rem)}.room .btn span{display:none}
+  #room-puff video,#room-again video{object-fit:contain;-webkit-mask:linear-gradient(#0000 33%,#000 40%,#000 60%,#0000 67%);mask:linear-gradient(#0000 33%,#000 40%,#000 60%,#0000 67%)}
+  #room-puff .pic{background:#5b8ff5}#room-again .pic{background:#2a0f9c}#room-stairs video{object-position:32%}
   #intro h1{font-size:18.5vw}#dots{right:4px}
   #bar{flex-wrap:wrap;justify-content:space-between}#track{flex:1 0 100%;order:-1}
 }

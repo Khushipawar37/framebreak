@@ -1,5 +1,5 @@
 const ROOMS = [
-  ['pins', 'Pins', 'Twelve hundred soft pins. Every bounce sends a wave through all of them.', '#f7b51f', '#3a0d2e'],
+  ['pins', 'Pins', 'A thousand soft pins. Every bounce sends a wave through all of them.', '#f7b51f', '#3a0d2e'],
   ['silk', 'Silk', 'It drops into a sheet of satin, and the cloth throws it back.', '#0a4a3d', '#d6fff0'],
   ['glass', 'Glass', 'Eight fluted panes turn around the ball and pull it to pieces.', '#1c3df0', '#ffe3f1'],
   ['fuzz', 'Fuzz', 'It grows a coat, opens its eyes, looks around, then shakes it all off.', '#f585a3', '#4a0716'],
@@ -13,7 +13,7 @@ const $ = s => document.querySelector(s), N = ROOMS.length, calm = matchMedia('(
 const tour = $('#tour'), ball = $('#ball'), intro = $('#intro'), dots = $('#dots');
 tour.style.setProperty('--n', N);
 
-$('#rooms').innerHTML = ROOMS.map(([id, name, text, c, t], i) => `<article class="room" id="room-${id}" style="--c:${c};--t:${t}"><div class="pic"><video muted loop playsinline preload="none" poster="media/${id}.jpg" data-src="media/${id}.mp4" aria-hidden="true"></video></div><div class="cap"><h2>${name}</h2><p>${text}</p><button class="btn" data-play="${i * 8}" aria-label="Watch ${name} with sound">Watch with sound</button></div></article>`).join('');
+$('#rooms').innerHTML = ROOMS.map(([id, name, text, c, t], i) => `<article class="room" id="room-${id}" style="--c:${c};--t:${t}"><div class="pic"><video muted loop playsinline preload="none" poster="media/${id}.jpg" data-src="media/${id}.mp4" aria-hidden="true"></video></div><div class="cap"><h2>${name}</h2><p>${text}</p><button class="btn" data-play="${i * 8}" aria-label="Watch ${name} with sound">Watch<span> with sound</span></button></div></article>`).join('');
 dots.innerHTML = ROOMS.map(([, n]) => `<button aria-label="Go to ${n}" title="${n}"></button>`).join('');
 $('#facts').innerHTML = FACTS.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('');
 const rooms = [...document.querySelectorAll('.room')], vids = rooms.map(r => r.querySelector('video')), btns = [...dots.children];
