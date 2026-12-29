@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Framebreak: short films cut from real footage</title>
+<meta name="description" content="Six short films cut from real NASA footage: rocket launches, re-entry, the Sun, and a supersonic jet. Graded, scored and edited in code.">
+<meta property="og:title" content="Framebreak">
+<meta property="og:description" content="Six short films cut from real footage.">
+<meta property="og:image" content="https://khushipawar37.github.io/framebreak/films/liftoff.jpg">
+<meta name="theme-color" content="#0b0a09">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 10'><path fill='%23e8843c' d='M0 0h14v10H0z'/><path fill='%23f3eee4' d='M16 0h8v10h-8z'/></svg>">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="#films">Framebreak</a>
+  <nav><a href="#films">Films</a><a href="#cut">How it was cut</a><a href="#credits">Credits</a></nav>
+</header>
+<main>
+  <h1 class="sr">Framebreak: short films cut from real footage</h1>
+  <section id="films" aria-label="Films"></section>
+  <section id="cut" class="cut">
+    <h2>Nothing here was rendered</h2>
+    <p class="lede">Every shot was filmed by a real camera. The work is in the edit: which frames, how long, how fast, what colour, and what you hear when they land.</p>
+    <figure class="grade" style="--x:50%">
+      <img src="films/grade-after.jpg" alt="Graded frame of the launch: warm flame, deep blue-grey sky" loading="lazy" width="1920" height="804">
+      <img class="raw" src="films/grade-before.jpg" alt="The same frame straight from the camera" loading="lazy" width="1920" height="804">
+      <input type="range" min="0" max="100" value="50" aria-label="Compare camera original with final grade">
+      <figcaption><span>Camera original</span><span>Final grade</span></figcaption>
+    </figure>
+    <dl class="notes">
+      <div><dt>Cut to the beat</dt><dd>Each film is built on a tempo that divides evenly into 24 frames a second, so every cut can land exactly on a beat.</dd></div>
+      <div><dt>Bent time</dt><dd>Speed ramps ease between fast and slow. In-between frames are built from the motion in the shot, so slow motion stays fluid.</dd></div>
+      <div><dt>Original scores</dt><dd>The music was synthesised for each picture. Under it are real recordings: an RS-25 engine start, and the microphone inside Orion.</dd></div>
+      <div><dt>Colour bars</dt><dd>The strip under each film is the film itself, one column of colour at a time. Drag along it to scrub.</dd></div>
+    </dl>
+  </section>
+  <section id="credits" class="credits">
+    <h2>Credits</h2>
+    <p>Footage and location sound courtesy of NASA. NASA does not endorse this site or these edits.</p>
+    <ul id="sources"></ul>
+    <p>The edit engine, scores and cut lists are in the <a href="https://github.com/Khushipawar37/framebreak">source repository</a>.</p>
+  </section>
+</main>
+<dialog class="theatre" aria-label="Film player">
+  <video playsinline preload="auto"></video>
+  <div class="hud">
+    <button class="play" type="button">Pause</button>
+    <div class="bar" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0"><canvas></canvas><i></i></div>
+    <output class="time"></output>
+    <button class="mute" type="button">Mute</button>
+    <button class="full" type="button">Full screen</button>
+    <button class="next" type="button">Next film</button>
+    <button class="close" type="button">Close</button>
+  </div>
+</dialog>
+<script src="app.js" type="module"></script>
+</body>
+</html>
