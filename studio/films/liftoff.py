@@ -12,16 +12,16 @@ shots = [
  S('broll_1640', 2, 24, **{'from': (.55, .44, .80), 'to': (.55, .46, .70)}, look='steel', shake=12),
  S('broll_1100', 3, 24, **{'from': (.42, .44, .66), 'to': (.40, .46, .56)}, look='steel', shake=12),
  S('osb_28', 3.5, 72, speed=[(0, 3.2), (.5, 2.0), (1, .9)], **{'from': (.5, .56, .74), 'to': (.5, .54, .60)}, look='fire', shake=3),
- S('osb_28', 20, 96, speed=1.0, **{'from': (.5, .60, .40), 'to': (.5, .46, .52)}, look='fire', shake=6, flash=.55),
+ S('osb_28', 20, 96, speed=1.0, **{'from': (.5, .56, .58), 'to': (.5, .40, .66)}, look='fire', shake=6, flash=.55),
  S('slolow_30', 17, 48, speed=1.4, **{'from': (.5, .52, .70), 'to': (.5, .46, .64)}, look='fire'),
  S('osb_28', 32.5, 48, speed=1.2, **{'from': (.5, .42, .40), 'to': (.5, .34, .44)}, look='fire', shake=7),
  S('cessna120_34', 14, 96, speed=1.0, **{'from': (.5, .42, .95), 'to': (.5, .42, .84)}, look='fire', shake=2, flash=.35),
  S('cessna120_68', 20, 48, speed=1.3, **{'from': (.5, .38, .74), 'to': (.5, .36, .64)}, look='fire', shake=5),
  S('cessna120_68', 42, 24, speed=2, **{'from': (.55, .42, .70), 'to': (.56, .40, .62)}, look='fire', shake=6),
  S('cessna120_150', 14, 24, speed=2.5, **{'from': (.54, .55, .74), 'to': (.56, .52, .66)}, look='fire', shake=6),
- S('cessna120_150', 38, 72, speed=[(0, 3), (.4, 1), (1, .5)], **{'from': (.42, .42, .80), 'to': (.42, .40, .62)}, look='fire', shake=3),
+ S('cessna120_150', 38, 72, speed=[(0, 3), (.4, 1), (1, .5)], **{'from': (.42, .56, .86), 'to': (.42, .62, .70)}, look='fire', shake=3),
  S('supercut_174', 3.0, 120, speed=[(0, 1.2), (.3, 2.6), (1, 1.6)], **{'from': (.46, .53, .96), 'to': (.46, .53, .80)}, look='fire', fadeout=16),
- S('earth_90', 1, 144, speed=2.2, **{'from': (.5, .60, .98), 'to': (.5, .66, .86)}, look='orbit', fadein=20, fadeout=36),
+ S('earth_90', 1, 144, speed=2.2, **{'from': (.5, .64, .92), 'to': (.5, .72, .84)}, look='orbit', fadein=20, fadeout=36),
 ]
 N = [0]
 for s in shots: N.append(N[-1]+s['frames'])
@@ -67,6 +67,6 @@ def score(path):
     d.out(path, m, env=[(0, -7), (ign-1, -5), (ign-.02, -4), (ign, 0), (sep, 0), (sep+2, -2), (T[-1], -3)])
 
 FILM = dict(shots=shots, score=score, titles=[
- dict(text='LIFTOFF', at=N[14]+2, len=92, size=300, wdth=62, wght=800, track=46, y=.5, drift=.05, out=16, **{'in': 2}),
- dict(text='Artemis II, 1 April 2026', at=N[20]+44, len=76, size=34, wdth=100, wght=500, y=.24, out=20, **{'in': 16}),
+ dict(text='LIFTOFF', at=N[14]+2, len=92, size=300, wdth=62, wght=800, track=46, y=.5, drift=.05, out=16, behind=True, **{'in': 2}),
+ dict(text='Artemis II, 1 April 2026', at=N[20]+44, len=76, size=34, wdth=100, wght=500, y=.91, out=20, **{'in': 16}),
 ])

@@ -1,5 +1,5 @@
 """Original score and sound design, synthesised from scratch and cut to picture."""
-import numpy as np, subprocess, os
+import numpy as np, subprocess, os, re
 from scipy.signal import fftconvolve, butter, sosfilt
 from engine import FF, WORK
 SR = 48000
@@ -38,12 +38,15 @@ class Mix:
         ir = rng.normal(0, 1, (2, n))*np.exp(-t*6.2/room); ir = lp(hp(ir, 160), 5200); ir /= np.sqrt((ir**2).sum(1, keepdims=True))
         x = s.dry+fftconvolve(s.wet, ir, axes=1)[:, :s.n]*1.0
         if music is not None: x += (music.dry+fftconvolve(music.wet, ir, axes=1)[:, :s.n])*s.duck
-        x = hp(x, 24); x += hp(x, 3200)*.9
+        x = hp(x, 28); x -= lp(x, 75, 1)*.5  # keep sub for cinemas, leave body for laptops
+        mid = lp(hp(x, 320), 3400); x += mid*1.3+np.tanh(lp(x, 130)*2.2/np.percentile(np.abs(x), 99))*np.percentile(np.abs(x), 99)*.22+hp(x, 3200)*1.4
         if env: x *= 10**(np.interp(np.arange(s.n)/SR, *zip(*env))/20)
         x = x/np.percentile(np.abs(x), 99.7)*.72; x = np.tanh(x*1.15)/np.tanh(1.5)
         e = np.ones(s.n); q = int(.35*SR); e[-q:] = np.linspace(1, 0, q)**2; x *= e
-        raw = (x.T*.89).astype(np.float32).tobytes()
-        subprocess.run([FF, '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', f'loudnorm=I={lufs}:TP=-1.2:LRA=14', '-ar', str(SR), path], input=raw, check=True)
+        # one fixed gain to the loudness target, then a limiter: the quiet parts stay quiet
+        pipe = lambda x, *o: subprocess.run([FF, '-hide_banner', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', *o], input=(x.T*.8).astype(np.float32).tobytes(), capture_output=True, check=True).stderr.decode()
+        i = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', pipe(x, '-af', 'ebur128', '-f', 'null', '-'))[-1])
+        pipe(x, '-af', f'volume={lufs-i:.2f}dB,alimiter=limit=0.87:attack=3:release=60:level=0', '-ar', str(SR), path)
 
 def pad(notes, dur, bright=900, a=1.2, r=1.6):
     t = tl(dur); L = np.zeros((2, t.size))

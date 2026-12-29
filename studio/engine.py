@@ -20,6 +20,8 @@ LOOKS = {  # shadows tint, highlights tint, saturation, contrast, exposure, hala
     'orbit': dict(sh=(-.012, .000, .022), hi=(.016, .008, -.006), sat=1.06, con=1.20, exp=.98, hal=.18),
     'steel': dict(sh=(-.012, .004, .018), hi=(.025, .010, -.015), sat=.72, con=1.28, exp=.98, hal=.42),
     'haze':  dict(sh=(-.020, .002, .030), hi=(.030, .012, -.020), sat=1.45, con=1.30, exp=1.12, hal=.35, blk=.27),
+    'star':  dict(sh=(-.004, .000, .010), hi=(.020, .016, .000), sat=.84, con=1.26, exp=1.00, hal=.50),
+    'air':   dict(sh=(-.024, .006, .034), hi=(.030, .012, -.018), sat=.84, con=1.30, exp=.92, hal=.25),
     'mono':  dict(sh=(0, 0, 0), hi=(0, 0, 0), sat=0, con=1.30, exp=1.0, hal=.25),
 }
 
@@ -166,6 +168,10 @@ def conform(name, F):
                 if 0 <= q < t['len']:
                     al = min(1, (q+1)/t.get('in', 1), (t['len']-q)/t.get('out', 1)); zz = 1+t.get('drift', 0)*q/t['len']
                     l = lay if zz == 1 else cv2.warpAffine(lay, np.float32([[zz, 0, W/2*(1-zz)], [0, zz, H/2*(1-zz)]]), (W, H), flags=cv2.INTER_CUBIC)
+                    if t.get('behind'):  # matte the title behind whatever stands out from the sky
+                        bg = np.median(img[::16, ::16].reshape(-1, 3), 0); ds = np.sqrt(((img-bg)**2).sum(2))
+                        ds = cv2.GaussianBlur(cv2.dilate(ds, np.ones((3, 3))), (0, 0), 1.6)
+                        l = l*(1-ease(np.clip((ds-30)/34, 0, 1)))
                     l = (l*ease(al))[..., None]; img = img*(1-l)+np.array(t.get('color', (244, 240, 232)), np.float32)*l
             y = img.mean(2)/255; g = grain[rng.integers(9)]
             g = np.roll(g, (int(rng.integers(H)), int(rng.integers(W))), (0, 1))
@@ -186,9 +192,12 @@ def main(name, only=None):
     sys.path.insert(0, os.path.dirname(__file__)); F = importlib.import_module('films.'+name).FILM
     os.makedirs(f'{WORK}/shots', exist_ok=True)
     jobs = [(name, i, s) for i, s in enumerate(F['shots']) if only is None or i in only]
-    if os.environ.get('FB_CONFORM'): jobs = []
-    with cf.ProcessPoolExecutor(int(os.environ.get('FB_JOBS', 6))) as ex:
-        for i in ex.map(render_shot, jobs): print('shot', i, 'done', flush=True)
+    stage = os.environ.get('FB_STAGE', 'all')
+    if stage != 'conform':
+        with cf.ProcessPoolExecutor(int(os.environ.get('FB_JOBS', 6))) as ex:
+            for i in ex.map(render_shot, jobs): pass
+        print(name, len(jobs), 'shots rendered', flush=True)
+    if stage == 'shots': return
     n = conform(name, F); print(name, n/FPS, 'seconds')
 
 if __name__ == '__main__':
