@@ -47,7 +47,7 @@ def update(t):
 def build(s):
     s.render.use_motion_blur = False
     world(srgb('#ffd3e2'), .55); cyc(srgb('#ff9fc2'), .65, y=6)
-    b = ball(); bake(b, lambda t: dict(loc=pos(t), scale=(1/math.sqrt(squash(t)), 1/math.sqrt(squash(t)), squash(t))))
+    b = ball(); bake(b, lambda t: dict(loc=(0, 0, pos(t)[2]-R*(1-squash(t))), scale=(1/math.sqrt(squash(t)), 1/math.sqrt(squash(t)), squash(t))))
     h = D.hair_curves.new('fur'); h.add_curves([K]*S); h.attributes.new('radius', 'FLOAT', 'POINT') if 'radius' not in h.attributes else None
     m = mat('fur', RED, .42, Sheen_Weight=.3); nt = m.node_tree; i = nt.nodes.new('ShaderNodeHairInfo'); r = nt.nodes.new('ShaderNodeValToRGB'); e = r.color_ramp.elements
     e[0].color = (.42, .008, .012, 1); e[1].color = (*srgb('#ff7a4d'), 1); x = e.new(.55); x.color = (*RED, 1); nt.links.new(i.outputs['Intercept'], r.inputs[0]); nt.links.new(r.outputs[0], nt.nodes['Principled BSDF'].inputs['Base Color'])

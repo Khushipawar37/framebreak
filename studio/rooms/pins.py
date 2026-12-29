@@ -4,24 +4,25 @@ from stage import *
 
 HITS = [1.5, 2.5, 3.5, 4.5, 5.5, 6.5]            # bounces, on the beat at 120 BPM
 SPOT = [(-2.4, -.4), (-.7, .9), (1.1, -.5), (2.5, .8), (.8, .2), (-.9, -.3)]
-REST = .62
+REST = -.42   # how far the ball presses into the pins
 
 def pos(t):
     pts = [(0., (-3.6, .5))]+list(zip(HITS, SPOT))+[(8.5, (-2, 0))]
     i = max(j for j in range(len(pts)) if pts[j][0] <= max(t, 0)); i = min(i, len(pts)-2)
     (a, p), (b, q) = pts[i], pts[i+1]; u = (t-a)/(b-a); T = b-a
-    z = REST+4*(1.15*T*T+.2)*u*(1-u) if i else REST+3.2*(1-((t+.25)/1.75)**2)
+    z = REST+4*(1.15*T*T+.45)*u*(1-u) if i else REST+3.2*(1-((t+.25)/1.75)**2)
     return (lerp(p[0], q[0], u), lerp(p[1], q[1], u), z+R)
 
 def height(x, y, t):
     h = .10*math.sin(x*.9+t*1.3)*math.cos(y*.8-t*.9)
     for T, (a, b) in zip(HITS, SPOT):
         s = t-T
-        if s <= -.02: continue
+        if s <= 0: continue
         d = math.hypot(x-a, y-b); lag = s-d/5.2
         if lag > 0: h += -.95*math.exp(-d*.42)*math.exp(-lag*2.2)*math.sin(lag*8.2)
-        h -= .55*max(0, 1-s/.35)*math.exp(-(d/.9)**2)
-    return h
+        h -= .45*max(0, 1-s/.35)*math.exp(-(d/.9)**2)
+    bx, by, bz = pos(t); d = math.hypot(x-bx, y-by); r = R+.05
+    return min(h, bz-math.sqrt(r*r-d*d)) if d < r else h   # pins under the ball give way to it
 
 def build(s):
     world(srgb('#ffe7c4'), .32)

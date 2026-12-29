@@ -3,7 +3,7 @@ import sys, os; sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspa
 from stage import *
 from mathutils import Matrix
 
-WORD, HIT, X = 'PUFF', [1.5, 2.5, 3.5, 4.5], [-3.3, -1.0, 1.25, 3.2]
+WORD, HIT, X = 'PUFF', [1.5, 2.5, 3.5, 4.5], [-3.3, -1.1, 1.2, 3.2]
 
 def puff(me):
     """Pillow height from a Poisson solve over the glyph: fat in the middle, tucked at the seam."""
@@ -22,16 +22,16 @@ def key(o):
     w = np.array(o.data['full']).reshape(-1, 3); w = np.stack((w[:, 0], -w[:, 2], w[:, 1]), 1); o.shape_key_add(name='Basis'); k = o.shape_key_add(name='full'); k.data.foreach_set('co', w.astype(np.float32).ravel()); del o.data['full']
     u = o.modifiers.new('s', 'CORRECTIVE_SMOOTH'); u.iterations = 3; u.use_only_smooth = True
 def pos(t):
-    pts = [(-.2, -4.6, 3.6)]+[(T, x, 2.30) for T, x in zip(HIT, X)]+[(8.6, 0, 3.0)]
+    pts = [(-.2, -4.6, 3.4)]+[(T, x, 1.76) for T, x in zip(HIT, X)]+[(8.6, 0, 2.7)]
     i = max(j for j in range(len(pts)) if pts[j][0] <= t); i = min(i, len(pts)-2); (a, x0, z0), (b, x1, z1) = pts[i], pts[i+1]; u = (t-a)/(b-a)
     if i == 0: return (lerp(x0, x1, u), 0, lerp(z0, z1, u*u))
-    return (lerp(x0, x1, ss(0, 1, u) if i == 4 else u), 0, lerp(z0, z1, u)+4*(.8 if i < 4 else .4)*u*(1-u))
+    return (lerp(x0, x1, ss(0, 1, u) if i == 4 else u), 0, lerp(z0, z1, u)+4*(.95 if i < 4 else .5)*u*(1-u))
 
 def build(s):
     world(srgb('#d9c8ff'), .9); cyc(srgb('#58b4ff'), .5, y=7, z=-.9)
     foil = mat('foil', srgb('#ffd3ea'), .10, Metallic=1.); font = D.fonts.load(f'{WORK}/ArchivoBlack.ttf')
     for i, ch in enumerate(WORD):
-        c = D.curves.new(ch, 'FONT'); c.body = ch; c.font = font; c.size = 3.1; c.extrude = .045; c.align_x = 'CENTER'; c.resolution_u = 8; t = link(D.objects.new('t', c))
+        c = D.curves.new(ch, 'FONT'); c.body = ch; c.font = font; c.size = 3.9; c.extrude = .045; c.align_x = 'CENTER'; c.resolution_u = 8; t = link(D.objects.new('t', c))
         r = t.modifiers.new('r', 'REMESH'); r.mode = 'VOXEL'; r.voxel_size = .022; r.use_smooth_shade = True
         me = D.meshes.new_from_object(t.evaluated_get(bpy.context.evaluated_depsgraph_get())); D.objects.remove(t)
         puff(me); me.transform(Matrix.Rotation(math.pi/2, 4, 'X')); o = obj(ch, me, foil, (X[i], 0, -.55)); key(o)
@@ -44,6 +44,6 @@ def build(s):
         bake(o, st)
     bake(ball(), lambda t: dict(loc=pos(t), rot=(0, t*4, 0)))
     area((-5, -5, 6), (0, 0, .8), 3, 420, srgb('#fff1de')); area((6, -4, 4), (0, 0, .8), 2.5, 420, srgb('#ff6fb5')); area((0, 4, 7), (0, 0, 1), 5, 380, srgb('#8ea2ff')); area((0, -7, .2), (0, 0, .8), 2, 90, srgb('#7affd8'))
-    camera([(0, (-3.6, -8.6, 1.6), (-3, 0, 1.6)), (1.8, (-2.8, -7.4, 1.4), (-2.0, 0, 1.45)), (4.6, (1.8, -7.9, 1.5), (.7, 0, 1.4)), (6.2, (.5, -8.6, 1.6), (0, 0, 1.35)), (8, (0, -9, 2.4), (0, 0, 1.9))], pos, 35, 3.2)
+    camera([(0, (-3.6, -8.6, 1.6), (-3, 0, 1.6)), (1.8, (-2.8, -7.4, 1.4), (-2.0, 0, 1.3)), (4.6, (1.8, -7.9, 1.5), (.7, 0, 1.25)), (6.2, (.5, -8.6, 1.6), (0, 0, 1.2)), (8, (0, -9, 2.4), (0, 0, 1.9))], pos, 35, 3.2)
 
 if __name__ == '__main__': run('puff', build)
