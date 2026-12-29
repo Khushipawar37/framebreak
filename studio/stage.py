@@ -98,7 +98,7 @@ def cyc(color, rough=.6, y=9, z=0, r=4, w=60, front=-30, h=26):
     v = [(x, q, s) for q, s in p for x in (-w, w)]
     return obj('cyc', mesh('cyc', v, [(2*i, 2*i+1, 2*i+3, 2*i+2) for i in range(len(p)-1)]), mat('cyc', color, rough))
 
-def camera(keys, ballpos, lens=50, fstop=None, focus=None, aim0=(.25, -1, .35), aim1=None, wob=.0):
+def camera(keys, ballpos, lens=50, fstop=None, focus=None, aim0=(.25, -1, .35), aim1=None, wob=.0, dive=True):
     """keys: [(t, position, target)], splined. The first and last 0.8 s dive to and from the ball."""
     c = D.cameras.new('cam'); c.lens = lens; c.clip_start = .005; o = link(D.objects.new('cam', c)); bpy.context.scene.camera = o
     T = [k[0] for k in keys]; from_ = [np.array(k[1], float) for k in keys]; to_ = [np.array(k[2], float) for k in keys]
@@ -113,7 +113,7 @@ def camera(keys, ballpos, lens=50, fstop=None, focus=None, aim0=(.25, -1, .35), 
     prev = None
     for f in range(-1, N+2):
         t = f/FPS; p = sp(from_, t); q = sp(to_, t); b = np.array(ballpos(min(L, max(0, t))), float)
-        for k, a in ((1-ss(0, .95, t), A0), (ss(L-.95, L-1/FPS, t), A1)):
+        for k, a in ((1-ss(0, .95, t), A0), (ss(L-.95, L-1/FPS, t), A1)) if dive else ():
             k = k**1.4 if k < 1 else 1
             if k > 0:  # move along the line of sight in log distance, so the dive feels constant
                 d = np.linalg.norm(p-b); dist = math.exp(lerp(math.log(d), math.log(R*1.13), k)); w = (p-b)/d*(1-k)+a*k; w /= np.linalg.norm(w)
