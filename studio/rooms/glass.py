@@ -13,7 +13,7 @@ def pane(w=1.75, h=3.7, d=.16, flutes=9, sx=208):
     m = mesh('pane', v, f, False); return m
 
 def build(s):
-    s.cycles.transmission_bounces = 14; s.cycles.max_bounces = 14
+    s.cycles.transmission_bounces = 14; s.cycles.max_bounces = 14; s.cycles.samples = max(24, s.cycles.samples)
     world(srgb('#cfe0ff'), .7); cyc(srgb('#2f55ff'), .5, y=10, z=-.45)
     g = mat('glass', (.97, .99, 1), .02, Transmission_Weight=1., IOR=1.46); me = pane(); n = 8
     disc = obj('sun', lathe('sun', [(0, 0), (2.7, 0), (2.7, .1), (0, .1)], 96), mat('sun', srgb('#ffd9ec'), .5), (0, 6.2, 2.2)); disc.rotation_euler = (math.pi/2, 0, 0)

@@ -128,7 +128,7 @@ def camera(keys, ballpos, lens=50, fstop=None, focus=None, aim0=(.25, -1, .35), 
 def run(name, build, update=None):
     """python rooms/x.py still 0,60,120 [scale samples]  |  python rooms/x.py film [first last]"""
     a = sys.argv[1:] or ['still', '60']; still = a[0] == 'still'
-    s = reset(int(a[3]) if still and len(a) > 3 else 40, int(a[2]) if still and len(a) > 2 else 100); build(s)
+    s = reset(int(a[3]) if still and len(a) > 3 else 18, int(a[2]) if still and len(a) > 2 else 100); build(s)
     out = f'{WORK}/{"stills" if still else "frames"}/{name}'; os.makedirs(out, exist_ok=True)
     fr = [int(x) for x in a[1].split(',')] if still else range(int(a[1]) if len(a) > 1 else 0, (int(a[2]) if len(a) > 2 else N-1)+1)
     import time; t0 = time.time(); n = 0

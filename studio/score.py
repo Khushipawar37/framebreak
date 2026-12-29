@@ -122,9 +122,9 @@ def score():
         for bar, (root, ch) in enumerate(CH):
             t0 = T+bar*2
             for h, d in ((0, .7), (.75, .3), (1.5, .45)): band.append((t0+h, keys(ch, d+.5), .55*Y, .35, 0))
-            for h, m, d in ((0, 0, .4), (.75, 0, .2), (1.0, 12, .18), (1.5, 7, .3)): band.append((t0+h, bass(root-(12 if root > 43 else 0), d) if m == 0 else bass(root+m-12, d), .75*B, .02, 0))
+            for h, m, d in ((0, 0, .4), (.75, 0, .2), (1.0, 12, .18), (1.5, 7, .3)): band.append((t0+h, bass(root-(12 if root > 43 else 0), d) if m == 0 else bass(root+m-12, d), .6*B, .02, 0))
             for q in range(4):
-                if K and not (bar == 0 and q < 1 and r == 0): add(t0+q*.5, kick(), .85*K, .02); i = int((t0+q*.5)*SR); duck[i:i+int(.26*SR)] = np.minimum(duck[i:i+int(.26*SR)], 1-.5*np.linspace(1, 0, int(.26*SR))**1.5)
+                if K and not (bar == 0 and q < 1 and r == 0): add(t0+q*.5, kick(), .62*K, .02); i = int((t0+q*.5)*SR); duck[i:i+int(.26*SR)] = np.minimum(duck[i:i+int(.26*SR)], 1-.5*np.linspace(1, 0, int(.26*SR))**1.5)
                 if C and q % 2: add(t0+q*.5, clap(), .5*C, .25)
                 if H: add(t0+q*.5+.25, hat(1), .75*H, .1, .25); [add(t0+q*.5+z, hat(), .5*H, .05, -.3) for z in (.125, .375)]
         for t, x, g, s, p in fx(name): add(T+t, x, g, s, p)
@@ -134,11 +134,11 @@ def score():
     dry = fxd*1.0+dry*duck; wet = fxw+wet*duck
     t = tl(1.7); ir = lp(hp(rng.normal(0, 1, (2, t.size)), 250), 6500)*np.exp(-t*4.2); ir /= np.sqrt((ir**2).sum(1, keepdims=True))
     w = fftconvolve(np.concatenate([wet[:, -t.size:], wet], 1), ir, axes=1)[:, t.size:t.size+n]
-    x = hp(dry+w*.9, 32); x += hp(x, 3500)*.35; return np.tanh(x/np.percentile(np.abs(x), 99.8)*.95)
+    x = hp(dry+w*.9, 32); x += lp(hp(x, 400), 3200)*.45+hp(x, 3500)*.6; return np.tanh(x/np.percentile(np.abs(x), 99.8)*.95)
 
 def write(x, path, lufs=-14):
     pipe = lambda *o: subprocess.run([FF, '-hide_banner', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', *o], input=(x.T*.7).astype(np.float32).tobytes(), capture_output=True, check=True).stderr.decode()
     i = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', pipe('-af', 'ebur128', '-f', 'null', '-'))[-1])
-    pipe('-af', f'volume={lufs-i:.2f}dB,alimiter=limit=0.84:attack=2:release=50:level=0', '-ar', str(SR), path)
+    pipe('-af', f'volume={lufs-i:.2f}dB,alimiter=limit=0.79:attack=2:release=50:level=0', '-ar', str(SR), path)
 
 if __name__ == '__main__': write(score(), f'{WORK}/score.wav')
