@@ -39,6 +39,7 @@ a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
 .credits p{max-width:60ch;margin-top:18px;color:#cfc7ba}
 .credits ul{list-style:none;padding:0;margin-top:28px;columns:2 320px;column-gap:48px;font-size:15px}
 .credits li{break-inside:avoid;padding:7px 0}
+html:has(.theatre[open]){overflow:hidden}
 .theatre{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:0;background:#000;color:var(--ink)}
 .theatre[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
 .theatre::backdrop{background:#000}
@@ -52,6 +53,7 @@ a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
 @media(max-width:760px){
   .top nav a:nth-child(2){display:none}
   .meta{grid-template-columns:1fr auto}.meta p{grid-column:1/-1;grid-row:2}
-  .hud{flex-wrap:wrap;justify-content:space-between}.hud .bar{order:-1;flex:0 0 100%}
+  .hud{flex-wrap:wrap;justify-content:space-between;gap:4px 10px}.hud button{font-size:14px}.time{font-size:14px}.hud .bar{order:-1;flex:0 0 100%}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(max-width:760px){.wide{display:none}}

@@ -7,7 +7,7 @@ def ff(*a): subprocess.run([FF, '-v', 'error', '-y', *map(str, a)], check=True)
 ART = 'Artemis II launch '
 FILMS = [  # id, title, line, title-card style, loop start, poster time, [(credit, NASA image library id)]
  dict(id='liftoff', title='Liftoff', line='The first crew bound for the Moon in half a century. A quiet sunset, one held breath, then everything at once.', type='font-weight:800;font-stretch:62%', loop=20.5, poster=24.0),
- dict(id='star', title='Star', line='Five years of watching the Sun from orbit, cut like a thriller. The small black dot is a whole planet.', type='font-weight:200;font-stretch:88%;letter-spacing:.04em', loop=20.2, poster=22.0),
+ dict(id='star', title='Star', line='Five years of watching the Sun from orbit, cut like a thriller. The small black dot is Venus.', type='font-weight:200;font-stretch:88%;letter-spacing:.04em', loop=20.2, poster=22.0),
  dict(id='heat', title='Heat', line='Rocket engines with the colour taken away, so all that is left is light, metal and pressure.', type='font-weight:900;font-stretch:125%', loop=13.3, poster=14.5),
  dict(id='freefall', title='Freefall', line='Coming home from the Moon, seen through the capsule window. The roar is what the camera recorded on the way down.', type='font-weight:300;font-stretch:125%', loop=17.0, poster=20.5),
  dict(id='needle', title='Needle', line='A supersonic jet that is nearly all nose. Out of the hangar, into the sky, and back down beside its own shadow.', type='font-weight:800;font-stretch:125%', loop=17.2, poster=18.6),
@@ -27,8 +27,8 @@ SOURCES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__))
 
 def grade_pair():
     import engine
-    from films.liftoff import shots
-    s = {**shots[11], 'frames': 40, 'speed': 1.0, 'shake': 0, 'in': 25, 'from': (.5, .52, .62), 'to': (.5, .52, .62)}
+    from films.freefall import shots
+    s = {**shots[9], 'frames': 40, 'speed': 1.0, 'shake': 0, 'in': 1.5, 'from': (.46, .46, .94), 'to': (.46, .46, .94)}
     real = engine.grade
     for tag, fn in (('after', real), ('before', lambda i, *a: i)):
         engine.grade = fn; render_shot(('pair'+tag, 0, s))

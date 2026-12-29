@@ -21,7 +21,7 @@ LOOKS = {  # shadows tint, highlights tint, saturation, contrast, exposure, hala
     'steel': dict(sh=(-.012, .004, .018), hi=(.025, .010, -.015), sat=.72, con=1.28, exp=.98, hal=.42),
     'haze':  dict(sh=(-.020, .002, .030), hi=(.030, .012, -.020), sat=1.45, con=1.30, exp=1.12, hal=.35, blk=.27),
     'star':  dict(sh=(-.004, .000, .010), hi=(.020, .016, .000), sat=.84, con=1.26, exp=1.00, hal=.50),
-    'air':   dict(sh=(-.024, .006, .034), hi=(.030, .012, -.018), sat=.84, con=1.30, exp=.92, hal=.25),
+    'air':   dict(sh=(-.030, .004, .040), hi=(.055, .018, -.040), sat=1.12, con=1.48, exp=1.06, hal=.30),
     'mono':  dict(sh=(0, 0, 0), hi=(0, 0, 0), sat=0, con=1.30, exp=1.0, hal=.25),
 }
 
