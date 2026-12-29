@@ -9,7 +9,7 @@ def pos(t):
         if a <= t <= b: return (0, 0, R+4*h*(t-a)*(b-t)/(b-a)**2)
     return (0, 0, R+(2*ss(6.8, 8, t)))
 def length(t): return .50*spring(t-1.6, 1.6, 4)*(1-ss(6.35, 6.6, t)) if t > 1.6 else 0
-def yaw(t): return .55*ss(2.7, 2.9, t)-1.1*ss(3.1, 3.3, t)+.55*ss(3.4, 3.6, t)+(ss(5.8, 5.9, t)-ss(6.5, 6.6, t))*.5*math.sin((t-5.8)*34)
+def yaw(t): return .55*ss(2.62, 2.95, t)-1.1*ss(3.0, 3.4, t)+.55*ss(3.42, 3.75, t)+(ss(5.8, 5.9, t)-ss(6.5, 6.6, t))*.5*math.sin((t-5.8)*34)
 def squash(t):
     k = sum(math.exp(-6*(t-b))*math.cos(22*(t-b))*.16 for b in (1, 1.5, 4.0, 5.0, 5.5) if t >= b); return 1-k
 S, K = 34000, 7
@@ -31,11 +31,16 @@ def update(t):
     P = n[:, None]*(R*.985)+(n[:, None]*(1-.42*k)+cl[:, None]*.42*k+cu[:, None]*k**2)*ln*k
     amp = min(1, L/.4); P[..., 2] -= (k[..., 0]**2)*.16*amp
     P -= np.clip(lag, -.5, .5)[None, None]*(k**1.7)*1.3*amp
-    P += np.cross(np.array([0, 0, 1.]), P)*(-dy*1.2*k**1.5)
+    P += np.cross(np.array([0, 0, 1.]), P)*(-dy*.5*k**1.5)
     P[..., 2] = np.maximum((P[..., 2])*q, -p[2]+.006*rng.random((S, 1))); P[..., :2] *= 1/math.sqrt(q); P += p
-    h = H['hair']; h.position_data.foreach_set('vector', P.astype(np.float32).ravel()); h.attributes['radius'].data.foreach_set('value', (np.linspace(.0052, .0012, K)[None]*np.ones((S, 1))*(1 if L > .004 else 0)).astype(np.float32).ravel()); h.update_tag()
+    e = spring(t-2.0, 2, 5)*(1-ss(6.4, 6.55, t)); show = np.ones(S)
+    for sx in (-1, 1):   # part the fur around the eyes instead of letting it grow through them
+        a = np.array([sx*.36, -.86, .30]); a = M@(a/np.linalg.norm(a)); c0 = p+a*(R+.24*min(1, L/.35))*np.array([1, 1, q])
+        if e > .05:
+            show[n@a > 1-.026*min(1, e)] = 0; w = P-c0; g = np.linalg.norm(w, axis=2, keepdims=True); rr = .185*min(1.1, e); P = np.where(g < rr, c0+w/np.maximum(g, 1e-4)*rr, P)
+    h = H['hair']; h.position_data.foreach_set('vector', P.astype(np.float32).ravel()); h.attributes['radius'].data.foreach_set('value', (np.linspace(.0052, .0012, K)[None]*show[:, None]*(1 if L > .004 else 0)).astype(np.float32).ravel()); h.update_tag()
     H['obj'].hide_render = L <= .004
-    e = spring(t-2.0, 2, 5)*(1-ss(6.4, 6.55, t)); blink = 1-.92*max(math.exp(-((t-b)/.05)**2) for b in (2.6, 4.25, 6.0))
+    blink = 1-.92*max(math.exp(-((t-b)/.05)**2) for b in (2.6, 4.25, 6.0))
     for o, sx in H['eyes']:
         a = np.array([sx*.36, -.86, .30]); a = M@(a/np.linalg.norm(a)); o.location = p+a*(R+.24*min(1, L/.35))*np.array([1, 1, q]); o.rotation_euler = (0, 0, y); o.scale = (max(e, .001),)*2+(max(e*blink, .001),)
 
