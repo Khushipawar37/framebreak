@@ -28,14 +28,14 @@ def score(path):
         d.add(Q.tick(3000 if k % 4 == 0 else 6000, .04), t, .16+.03*k/4, .25, .4*(-1)**k); t += b/2 if t > T[2] else b; k += 1
     for q in (1, 2, 3, 4): d.add(Q.boom(1.6, 80, 32), T[q], .6, .4)
     d.add(Q.riser(ign), 0, .55, .3)
-    d.add(Q.sample('aud/engine_a.wav', 10.6, sep-ign, .02, .1), ign, 1.8, .1); d.add(Q.rumble(sep-ign, .03, .1), ign, .5)
+    d.add(Q.sample('aud/engine_a.wav', 10.6, sep-ign, .02, .1), ign, 4.5, .15); d.add(Q.rumble(sep-ign, .03, .1), ign, .5)
     t = ign; k = 0; bass = [28, 28, 31, 26]
     while t < sep-.02:
         n = bass[int((t-ign)/(4*b)+1e-6) % 4]
         if k % 4 == 0: d.add(Q.boom(.7, 150, 40), t, .95, .08); m.pump(t, .75, .28)
         if k % 8 == 4: d.add(Q.taiko(120, .5), t, .8, .4); d.add(Q.hp(Q.crackle(.3, .001, .25, 160), 900), t, .8, .4)
         d.add(Q.tick(8200, .03), t, .32 if k % 4 == 2 else .16, .08, .3*(-1)**k)
-        m.add(Q.pulse(n+12*(k % 4 == 3), .13, 900+2600*(k/ (32*4)) ), t, .75, .06); t += b/4; k += 1
+        m.add(Q.pulse(n+12*(k % 4 == 3), .13, 900+2600*(k/ (32*4)) ), t, 1.5, .12); t += b/4; k += 1
     for q in (5, 12): d.add(Q.boom(3, 120, 28), T[q], 1.1, .4); m.add(Q.braam(28, 3.2, 2200), T[q], 1.0, .4)
     for q in (6, 9, 13, 14, 15, 16, 17, 18, 19): m.add(Q.braam(28 if q % 2 else 34, .5, 1500), T[q], .5, .25); d.add(Q.whoosh(.35), T[q]-.27, .4, .1)
     d.add(Q.riser(2.2, 300, 8000), sep-2.2, .65, .3)
@@ -44,4 +44,4 @@ def score(path):
     d.out(path, m, env=[(0, -7), (ign-.02, -4), (ign, 0), (sep, 0), (sep+2.5, -3), (E, -4)], lufs=-13)
 
 FILM = dict(shots=shots, score=score, grain=11, titles=[
- dict(text='HEAT', at=N[12]+1, len=58, size=560, wdth=125, wght=900, track=6, y=.53, drift=.07, out=6, **{'in': 1})])
+ dict(text='HEAT', at=N[12]+1, len=58, size=320, wdth=125, wght=900, track=12, y=.45, drift=.03, split=(2, 205, 980), out=6, **{'in': 1})])

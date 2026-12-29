@@ -67,6 +67,6 @@ def score(path):
     d.out(path, m, env=[(0, -7), (ign-1, -5), (ign-.02, -4), (ign, 0), (sep, 0), (sep+2, -2), (T[-1], -3)])
 
 FILM = dict(shots=shots, score=score, titles=[
- dict(text='LIFTOFF', at=N[14]+2, len=92, size=300, wdth=62, wght=800, track=46, y=.5, drift=.05, out=16, behind=True, **{'in': 2}),
+ dict(text='LIFTOFF', at=N[14]+2, len=92, size=360, wdth=62, wght=800, track=40, y=.5, drift=.04, out=16, split=(4, 130, 985), **{'in': 2}),
  dict(text='Artemis II, 1 April 2026', at=N[20]+44, len=76, size=34, wdth=100, wght=500, y=.91, out=20, **{'in': 16}),
 ])

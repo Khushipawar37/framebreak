@@ -144,7 +144,11 @@ def title_layer(t):
     f = font(t.get('size', 120), t.get('wdth', 100), t.get('wght', 600)); tr = t.get('track', 0)
     ws = [d.textlength(c, font=f) for c in t['text']]; tw = sum(ws)+tr*(len(ws)-1)
     x = {'c': W/2-tw/2, 'l': 96, 'r': W-96-tw}[t.get('align', 'c')]; y = t.get('y', .5)*H
-    for c, w in zip(t['text'], ws): d.text((x, y), c, font=f, fill=255, anchor='lm'); x += w+tr
+    if 'split' in t:  # (letters before the gap, half gap, gap centre x): the subject stands inside the word
+        n, g, px = t['split']; x = px-g-sum(ws[:n])-tr*(n-1)
+    for j, (c, w) in enumerate(zip(t['text'], ws)):
+        if 'split' in t and j == t['split'][0]: x = px+g
+        d.text((x, y), c, font=f, fill=255, anchor='lm'); x += w+tr
     return np.asarray(im, np.float32)/255
 
 def conform(name, F):
@@ -159,7 +163,7 @@ def conform(name, F):
         for k in range(s['frames']):
             img = next(cur).astype(np.float32)*1.07
             if k < xf: m = ease((k+1)/(xf+1)); img = img*m+next(prev).astype(np.float32)*1.07*(1-m)
-            if s.get('flash') and k < 5: img += 255*s['flash']*(1-k/5)**2*np.array([1, .93, .82], np.float32)
+            if s.get('flash') and k < 5: img += 255*s['flash']*(1-k/5)**2*np.array([1, 1, 1] if s.get('look') == 'mono' else [1, .93, .82], np.float32)
             if s.get('fadein') and k < s['fadein']: img *= ease(k/s['fadein'])
             left = s['frames']-k
             if s.get('fadeout') and left <= s['fadeout']: img *= ease((left-1)/s['fadeout'])
@@ -171,7 +175,7 @@ def conform(name, F):
                     if t.get('behind'):  # matte the title behind whatever stands out from the sky
                         bg = np.median(img[::16, ::16].reshape(-1, 3), 0); ds = np.sqrt(((img-bg)**2).sum(2))
                         ds = cv2.GaussianBlur(cv2.dilate(ds, np.ones((3, 3))), (0, 0), 1.6)
-                        l = l*(1-ease(np.clip((ds-30)/34, 0, 1)))
+                        l = l*(1-ease(np.clip((ds-95)/60, 0, 1)))
                     l = (l*ease(al))[..., None]; img = img*(1-l)+np.array(t.get('color', (244, 240, 232)), np.float32)*l
             y = img.mean(2)/255; g = grain[rng.integers(9)]
             g = np.roll(g, (int(rng.integers(H)), int(rng.integers(W))), (0, 1))

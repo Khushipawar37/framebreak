@@ -48,7 +48,7 @@ def score(path):
     d.add(Q.wind(E-sea, 1.5, 3), sea, 1.4, .1); d.add(Q.boom(3, 70, 28), T[13], .5, .8)
     m.add(Q.pad([29, 41, 53, 57, 60], E-T[12], 700, 1, 3), T[12], .7, .8)
     for i, n in enumerate((77, 72, 69, 65)): m.add(Q.piano(n, 4.5, .8), T[13]+.4+i*1.2, .4, 1.2, .2*(-1)**i)
-    d.out(path, m, env=[(0, -4), (T[1]-.02, -3), (T[1], 0), (hush, 0), (hush+.1, -4), (bloom-.02, -2), (bloom, 0), (sea, 0), (sea+4, -3), (E, -3)])
+    d.out(path, m, env=[(0, -4), (T[1]-.02, -3), (T[1], 5.5), (hush, 6.5), (hush+.1, -4), (bloom-.02, -2), (bloom, 0), (sea, 0), (sea+4, -3), (E, -3)])
 
 FILM = dict(shots=shots, score=score, titles=[
  dict(text='FREEFALL', at=N[5]+20, len=80, size=250, wdth=125, wght=300, track=22, y=.72, drift=.03, out=18, **{'in': 14}),

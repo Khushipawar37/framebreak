@@ -40,7 +40,7 @@ class Mix:
         if music is not None: x += (music.dry+fftconvolve(music.wet, ir, axes=1)[:, :s.n])*s.duck
         x = hp(x, 28); x -= lp(x, 75, 1)*.5  # keep sub for cinemas, leave body for laptops
         mid = lp(hp(x, 320), 3400); x += mid*1.3+np.tanh(lp(x, 130)*2.2/np.percentile(np.abs(x), 99))*np.percentile(np.abs(x), 99)*.22+hp(x, 3200)*1.4
-        if env: x *= 10**(np.interp(np.arange(s.n)/SR, *zip(*env))/20)
+        if env: x *= 10**(np.interp(np.arange(s.n)/SR, *zip(*[(t, g*.35 if g < 0 else g) for t, g in env]))/20)
         x = x/np.percentile(np.abs(x), 99.7)*.72; x = np.tanh(x*1.15)/np.tanh(1.5)
         e = np.ones(s.n); q = int(.35*SR); e[-q:] = np.linspace(1, 0, q)**2; x *= e
         # one fixed gain to the loudness target, then a limiter: the quiet parts stay quiet

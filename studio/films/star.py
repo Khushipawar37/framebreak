@@ -46,7 +46,7 @@ def score(path):
     for q in range(8, 16): d.add(Q.whoosh(.5), T[q]-.36, .45, .2); d.add(Q.boom(1.5), T[q], .5, .2)
     d.add(Q.boom(4, 90, 26), calm, .9, 1); m.add(Q.pad([26, 38, 50, 57, 62, 65], E-calm, 800, .5, 4), calm, .95, .9)
     for i, n in enumerate((81, 77, 74, 77, 69)): m.add(Q.piano(n, 4.5, .8), calm+.6+i*1.25, .42, 1.2, .25*(-1)**i)
-    d.out(path, m, room=4, env=[(0, -8), (drop-.4, -3), (drop, 0), (calm, 0), (calm+1.5, -3), (E, -4)])
+    d.out(path, m, room=4, env=[(0, 3), (drop-.4, 2), (drop, 0), (calm, 0), (calm+1.5, -3), (E, -4)])
 
 FILM = dict(shots=shots, score=score, titles=[
  dict(text='STAR', at=N[6]+2, len=112, size=420, wdth=88, wght=100, track=150, y=.5, drift=.06, out=22, **{'in': 2})])
