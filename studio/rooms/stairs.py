@@ -12,7 +12,7 @@ def wedge(a=DA, r0=.55, r1=3.35, h=.34, bev=.035):
     me = mesh('step', [(x, y, 0) for x, y in out]+[(x, y, -h) for x, y in out], [tuple(range(m)), tuple(range(2*m-1, m-1, -1))]+[(i, i+m, (i+1) % m+m, (i+1) % m) for i in range(m)], False); return me
 
 def build(s):
-    world(srgb('#bfeede'), .5); s.world.node_tree.nodes['Background'].inputs[0].default_value = (*srgb('#c4a8ff'), 1)
+    world(srgb('#bfeede'), .85); s.world.node_tree.nodes['Background'].inputs[0].default_value = (*srgb('#c4a8ff'), 1)
     cols = [srgb(c) for c in ('#fff4df', '#ffc6d9', '#ffdf8f', '#9be8d8')]; me = wedge(); m = mat('step', (1, 1, 1), .4); nt = m.node_tree; b = nt.nodes['Principled BSDF']
     i = nt.nodes.new('ShaderNodeObjectInfo'); nt.links.new(i.outputs['Color'], b.inputs['Base Color']); nt.links.new(i.outputs['Color'], b.inputs['Emission Color']); nt.links.new(i.outputs['Alpha'], b.inputs['Emission Strength']); me.materials.append(m)
     for k in range(-26, 48):
@@ -26,7 +26,7 @@ def build(s):
     bake(ball(), lambda t: dict(loc=pos(t), rot=(0, 0, ang(t))))
     # the light rig rides down with the ball
     rig = link(D.objects.new('rig', None)); bake(rig, lambda t: dict(loc=(0, 0, -t/BEAT*DZ), rot=(0, 0, t/BEAT*DA)))
-    for l in (area((-5, -6, 7), (0, -1, 0), 3.5, 720, srgb('#fff3e0')), area((6, -4, 2.5), (0, -1, 0), 3, 330, srgb('#ffb3cf')), area((0, 7, 3), (0, 0, 0), 5, 420, srgb('#8effe2'))): l.parent = rig
+    for l in (area((-5, -6, 7), (0, -1, 0), 3.5, 560, srgb('#fff3e0')), area((6, -4, 2.5), (0, -1, 0), 3, 330, srgb('#ffb3cf')), area((0, 7, 3), (0, 0, 0), 5, 420, srgb('#8effe2'))): l.parent = rig
     def rel(t, r, da, z): a = ang(t)+da; return (r*math.cos(a), r*math.sin(a), -t/BEAT*DZ+z)
     camera([(t, rel(t, lerp(8.2, 7.6, t/8), .12+.55*math.sin(t*.5), 3.9+.4*math.sin(t*.8)), rel(t, 1.0, 0, .35)) for t in np.linspace(0, 8, 17)], pos, 42, 1.8,
            aim0=(0, -1, .35), aim1=(math.cos(ang(8)), math.sin(ang(8)), .35))

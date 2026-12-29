@@ -25,7 +25,7 @@ def pos(t):
     pts = [(-.2, -4.6, 3.6)]+[(T, x, 2.30) for T, x in zip(HIT, X)]+[(8.6, 0, 3.0)]
     i = max(j for j in range(len(pts)) if pts[j][0] <= t); i = min(i, len(pts)-2); (a, x0, z0), (b, x1, z1) = pts[i], pts[i+1]; u = (t-a)/(b-a)
     if i == 0: return (lerp(x0, x1, u), 0, lerp(z0, z1, u*u))
-    return (lerp(x0, x1, ss(0, 1, u) if i == 4 else u), 0, lerp(z0, z1, u)+4*(1.15 if i < 4 else .55)*u*(1-u))
+    return (lerp(x0, x1, ss(0, 1, u) if i == 4 else u), 0, lerp(z0, z1, u)+4*(.8 if i < 4 else .4)*u*(1-u))
 
 def build(s):
     world(srgb('#d9c8ff'), .9); cyc(srgb('#58b4ff'), .5, y=7, z=-.9)
@@ -44,6 +44,6 @@ def build(s):
         bake(o, st)
     bake(ball(), lambda t: dict(loc=pos(t), rot=(0, t*4, 0)))
     area((-5, -5, 6), (0, 0, .8), 3, 420, srgb('#fff1de')); area((6, -4, 4), (0, 0, .8), 2.5, 420, srgb('#ff6fb5')); area((0, 4, 7), (0, 0, 1), 5, 380, srgb('#8ea2ff')); area((0, -7, .2), (0, 0, .8), 2, 90, srgb('#7affd8'))
-    camera([(0, (-3.6, -8.6, 1.6), (-3, 0, 1.6)), (1.8, (-2.8, -7.4, 1.4), (-2.0, 0, 1.1)), (4.6, (1.8, -7.9, 1.5), (.9, 0, .95)), (6.2, (.5, -8.6, 1.6), (0, 0, .8)), (8, (0, -9, 2.4), (0, 0, 1.9))], pos, 40, 3.2)
+    camera([(0, (-3.6, -8.6, 1.6), (-3, 0, 1.6)), (1.8, (-2.8, -7.4, 1.4), (-2.0, 0, 1.45)), (4.6, (1.8, -7.9, 1.5), (.7, 0, 1.4)), (6.2, (.5, -8.6, 1.6), (0, 0, 1.35)), (8, (0, -9, 2.4), (0, 0, 1.9))], pos, 35, 3.2)
 
 if __name__ == '__main__': run('puff', build)

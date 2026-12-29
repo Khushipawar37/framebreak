@@ -19,16 +19,16 @@ def height(x, y, t):
         s = t-T
         if s <= -.02: continue
         d = math.hypot(x-a, y-b); lag = s-d/5.2
-        if lag > 0: h += -.95*math.exp(-d*.42)*math.exp(-lag*2.6)*math.cos(lag*8.2)
+        if lag > 0: h += -.95*math.exp(-d*.42)*math.exp(-lag*2.2)*math.sin(lag*8.2)
         h -= .55*max(0, 1-s/.35)*math.exp(-(d/.9)**2)
     return h
 
 def build(s):
     world(srgb('#ffe7c4'), .32)
-    cyc(srgb('#f2b23a'), .7, y=12, z=-1.4)
+    cyc(srgb('#ffcf33'), .7, y=12, z=-1.4)
     m = mat('pin', (1, 1, 1), .5, Sheen_Weight=.4); nt = m.node_tree; b = nt.nodes['Principled BSDF']
     i = nt.nodes.new('ShaderNodeObjectInfo'); sep = nt.nodes.new('ShaderNodeSeparateXYZ'); mr = nt.nodes.new('ShaderNodeMapRange'); cr = nt.nodes.new('ShaderNodeValToRGB')
-    mr.inputs['From Min'].default_value = -.75; mr.inputs['From Max'].default_value = .75
+    mr.inputs['From Min'].default_value = -.62; mr.inputs['From Max'].default_value = .50
     e = cr.color_ramp.elements; e[0].color = (*srgb('#5b1a6e'), 1); e[1].color = (*srgb('#fff3d6'), 1); e[1].position = .92
     for p, c in ((.28, '#d8336b'), (.5, '#ff8a3c'), (.68, '#ffc94d')): x = e.new(p); x.color = (*srgb(c), 1)
     nt.links.new(i.outputs['Location'], sep.inputs[0]); nt.links.new(sep.outputs['Z'], mr.inputs['Value']); nt.links.new(mr.outputs[0], cr.inputs[0]); nt.links.new(cr.outputs[0], b.inputs['Base Color'])
@@ -41,7 +41,7 @@ def build(s):
     def st(t):
         k = sum(math.exp(-((t-h)/.045)**2) for h in HITS); return dict(loc=pos(t), rot=(t*1.3, t*3, 0), scale=1)
     bake(o, st)
-    area((-5, -5, 8), (0, 0, 0), 5, 620, srgb('#fff0dc')); area((7, 2, 5), (0, 0, 0), 3, 260, srgb('#ff9ec0')); area((0, 9, 6), (0, 1, 0), 4, 260, srgb('#ffd28a'))
+    area((-5, -5, 8), (0, 0, 0), 5, 620, srgb('#fff0dc')); area((7, 2, 5), (0, 0, 0), 3, 260, srgb('#ff9ec0')); area((0, 9, 6), (0, 1, 0), 6, 900, srgb('#ffe0a0'))
     camera([(0, (-4, -8, 4), (-2, 0, 1.2)), (1.6, (-3.4, -8.6, 4.6), (-1, 0, .8)), (4.4, (2.6, -8.4, 5.4), (.6, 0, .5)), (7, (3, -8.6, 4), (0, 0, 1)), (8, (1, -8, 3), (-1, 0, 1.4))], pos, 38, .9)
 
 if __name__ == '__main__': run('pins', build)
