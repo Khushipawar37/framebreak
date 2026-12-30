@@ -20,7 +20,7 @@ const CLIPS = [
   {"id": "balloons", "name": "Balloons", "text": "Up before the sun, drifting over the valley.", "bg": "#f7b58c", "ink": "#5a1836", "thumb": 120, "x": 50},
   {"id": "jelly", "name": "Jellyfish", "text": "Five lamps that learned to swim.", "bg": "#062a4f", "ink": "#ffb4d6", "thumb": 120, "x": 50, "soon": true},
   {"id": "watch", "name": "Watch", "text": "Three hundred years of clever, ticking on a wrist.", "bg": "#2b2320", "ink": "#f2c98a", "thumb": 120, "x": 50},
-  {"id": "donut", "name": "Donut", "text": "Glaze first, then an irresponsible amount of sprinkles.", "bg": "#ff9db0", "ink": "#6b0d36", "thumb": 220, "x": 50, "soon": true},
+  {"id": "donut", "name": "Donut", "text": "Glaze first, then an irresponsible amount of sprinkles.", "bg": "#ff9db0", "ink": "#6b0d36", "thumb": 220, "x": 50},
   {"id": "domino", "name": "Dominoes", "text": "One push, and the whole spiral goes.", "bg": "#f3efe6", "ink": "#c51f4f", "thumb": 150, "x": 50, "soon": true},
   {"id": "piano", "name": "Piano", "text": "Nobody is playing it. It plays anyway.", "bg": "#1b1a2e", "ink": "#ffdca0", "thumb": 180, "x": 45, "soon": true},
   {"id": "city", "name": "Night city", "text": "Every window is somebody still awake.", "bg": "#131a45", "ink": "#ffc46b", "thumb": 150, "x": 50},
