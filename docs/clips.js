@@ -23,7 +23,7 @@ const CLIPS = [
   {"id": "donut", "name": "Donut", "text": "Glaze first, then an irresponsible amount of sprinkles.", "bg": "#ff9db0", "ink": "#6b0d36", "thumb": 220, "x": 50, "soon": true},
   {"id": "domino", "name": "Dominoes", "text": "One push, and the whole spiral goes.", "bg": "#f3efe6", "ink": "#c51f4f", "thumb": 150, "x": 50, "soon": true},
   {"id": "piano", "name": "Piano", "text": "Nobody is playing it. It plays anyway.", "bg": "#1b1a2e", "ink": "#ffdca0", "thumb": 180, "x": 45, "soon": true},
-  {"id": "city", "name": "Night city", "text": "Every window is somebody still awake.", "bg": "#131a45", "ink": "#ffc46b", "thumb": 150, "x": 50, "soon": true},
+  {"id": "city", "name": "Night city", "text": "Every window is somebody still awake.", "bg": "#131a45", "ink": "#ffc46b", "thumb": 150, "x": 50},
   {"id": "lotus", "name": "Lotus", "text": "A whole morning of opening, in eight seconds.", "bg": "#2f6b4a", "ink": "#ffd9e6", "thumb": 130, "x": 50, "soon": true},
   {"id": "cabin", "name": "Cabin", "text": "Snow all night, and one house still lit.", "bg": "#1a2f66", "ink": "#ffc27a", "thumb": 200, "x": 62, "soon": true},
   {"id": "cranes", "name": "Paper cranes", "text": "Four dozen folded birds, crossing the sun.", "bg": "#f06a50", "ink": "#3d0a14", "thumb": 120, "x": 50, "soon": true},
