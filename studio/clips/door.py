@@ -24,8 +24,7 @@ def build(s):
     # another sky lives inside the frame
     n = mat('night', (0, 0, 0), 1); nt = n.node_tree; nt.nodes.remove(bsdf(n)); em = node(n, 'Emission'); wire(n, em.outputs[0], nt.nodes['Material Output'].inputs['Surface']); c = node(n, 'TexCoord'); vo = node(n, 'TexVoronoi', Scale=9.); wire(n, c.outputs['Object'], vo.inputs['Vector']); st = ramp(n, vo.outputs['Distance'], [(0, (9, 9, 10)), (.07, (0, 0, 0))]); ne = noise_tex(n, .8, 9, .62, (1, 1, 1), 1.2); nb = ramp(n, ne, [(.30, srgb('#04081f')), (.48, srgb('#1d2f8f')), (.60, srgb('#a33fb0')), (.74, srgb('#ffd0e8'))]); ad = node(n, 'MixRGB', blend_type='ADD'); ad.inputs[0].default_value = 1; wire(n, st, ad.inputs[1]); wire(n, nb, ad.inputs[2]); wire(n, ad.outputs[0], em.inputs[0]); em.inputs[1].default_value = 1.5
     obj('portal', mesh('p', [(-1.06, y+.10, z0-.3), (1.06, y+.10, z0-.3), (1.06, y+.10, z0+4.2), (-1.06, y+.10, z0+4.2)], [(0, 1, 2, 3)]), n)
-    l = area((0, y+.02, z0+1.7), (0, y-4, z0+.6), 1.9, 1, srgb('#8f86ff'))
-    for f in range(0, N): l.data.energy = 170*ss(2, 5.2, f/FPS); l.data.keyframe_insert('energy', frame=f)
+    lp_ = node(n, 'LightPath'); st_ = node(n, 'MapRange'); st_.inputs['To Min'].default_value = 7; st_.inputs['To Max'].default_value = 1.5; wire(n, lp_.outputs['Is Camera Ray'], st_.inputs['Value']); wire(n, st_.outputs[0], em.inputs[1])   # it lights the sand more than it dazzles the lens
     sun((-.75, .42, -.33), 4.2, srgb('#ffcf94'), .012)
     move([(0, (4.6, -4.6, 1.5), (.2, 9, 1.9)), (4, (1.7, -2.2, 1.35), (0, 9, 2.0)), (8, (.15, 3.0, 1.75), (0, 9, 2.15))], 32, 5, lambda t: (0, 9, 2))
 
