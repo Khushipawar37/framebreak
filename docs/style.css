@@ -18,6 +18,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .room.on{visibility:visible}
 .room .pic{position:relative;overflow:hidden;min-height:0}
 .room video,.room img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--x) 50%}
+.room .pic{background-size:cover;background-position:var(--x) 50%}.room video{opacity:0;transition:opacity .3s}.room video.moving{opacity:1}
 .room .cap{display:grid;grid-template-columns:auto minmax(0,34ch) auto;gap:clamp(16px,4vw,64px);align-items:center;justify-content:space-between;padding:clamp(14px,2.2vh,26px) var(--pad);min-height:clamp(120px,19vh,190px)}
 .room h2{font-size:clamp(3.4rem,9vw,8.6rem)}.room p{font-size:clamp(1rem,1.35vw,1.3rem);line-height:1.35;font-weight:600}
 .room .btn{background:var(--t);color:var(--c)}

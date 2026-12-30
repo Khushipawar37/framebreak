@@ -4,7 +4,7 @@ const $ = s => document.querySelector(s), N = ROOMS.length;
 const tour = $('#tour'), ball = $('#ball'), intro = $('#intro'), dots = $('#dots');
 tour.style.setProperty('--n', N);
 
-$('#rooms').innerHTML = ROOMS.map(({ id, name, text, bg, ink, x }, i) => `<article class="room" id="room-${id}" style="--c:${bg};--t:${ink};--x:${x}%"><div class="pic"><video muted loop playsinline preload="none" poster="media/${id}.jpg" data-src="media/${id}.mp4" aria-hidden="true"></video></div><div class="cap"><h2>${name}</h2><p>${text}</p><button class="btn" data-play="${i}" aria-label="Watch ${name} with sound">Watch<span> with sound</span></button></div></article>`).join('');
+$('#rooms').innerHTML = ROOMS.map(({ id, name, text, bg, ink, x }, i) => `<article class="room" id="room-${id}" style="--c:${bg};--t:${ink};--x:${x}%"><div class="pic" data-still="media/${id}.jpg"><video muted loop playsinline preload="none" data-src="media/tour/${id}.mp4" aria-hidden="true"></video></div><div class="cap"><h2>${name}</h2><p>${text}</p><button class="btn" data-play="${i}" aria-label="Watch ${name} with sound">Watch<span> with sound</span></button></div></article>`).join('');
 dots.innerHTML = ROOMS.map(({ name: n }) => `<button aria-label="Go to ${n}" title="${n}"></button>`).join('');
 $('#facts').innerHTML = FACTS.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('');
 const rooms = [...document.querySelectorAll('.room')], vids = rooms.map(r => r.querySelector('video')), btns = [...dots.children];
@@ -37,7 +37,12 @@ function draw() {
     load(i); load(i + 1); play();
   }
 }
-function load(i) { const v = vids[i]; if (v && !v.src) { v.src = v.dataset.src; v.preload = 'auto'; } }
+function load(i) {
+  const v = vids[i]; if (!v || v.src) return;
+  v.parentNode.style.backgroundImage = `url(${v.parentNode.dataset.still})`;
+  v.ontimeupdate = () => { if (v.currentTime > .25) { v.classList.add('moving'); v.ontimeupdate = null; } };   // the still stays up until there is something moving to show
+  v.src = v.dataset.src; v.preload = 'auto';
+}
 let near = true;
 function play() { vids.forEach((v, j) => { if (j === shown && near && !calm && !dlg.open) { v.play().catch(() => {}); } else v.pause(); }); }
 addEventListener('scroll', () => { tick ||= requestAnimationFrame(draw); }, { passive: true });
