@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Framebreak: one ball, eight rooms</title>
-<meta name="description" content="A 64-second animated film. A red ball falls through eight rooms, and every room is made of something else.">
-<meta property="og:title" content="Framebreak: one ball, eight rooms">
-<meta property="og:description" content="A red ball falls through eight rooms, and every room is made of something else.">
+<title>Framebreak: eight-second films</title>
+<meta name="description" content="Short animated films about ordinary things, eight seconds each, built in 3D from code.">
+<meta property="og:title" content="Framebreak: eight seconds is plenty">
+<meta property="og:description" content="Short animated films about ordinary things, eight seconds each.">
 <meta property="og:image" content="https://khushipawar37.github.io/framebreak/media/fuzz.jpg">
 <meta name="theme-color" content="#e3221a">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%23e3221a'/></svg>">
@@ -14,22 +14,28 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#making">Skip the rooms</a>
+<a class="skip" href="#making">Skip the films</a>
 
 <main>
-  <section id="tour" aria-label="The eight rooms">
+  <section id="tour" aria-label="Eight films">
     <div id="stage">
       <div id="rooms"></div>
       <div id="ball" aria-hidden="true"></div>
       <div id="intro">
-        <h1>One ball,<br>eight rooms</h1>
+        <h1>Eight seconds<br>is plenty</h1>
         <div>
-          <p>Everything it touches is made of something else. Scroll to fall through.</p>
-          <button class="btn" data-play="0">Play the film, 1:04</button>
+          <p>Very short films about things you already know. Scroll through eight of them.</p>
+          <a class="btn" href="gallery.html">Open the gallery</a>
         </div>
       </div>
-      <nav id="dots" aria-label="Rooms"></nav>
+      <nav id="dots" aria-label="Films"></nav>
     </div>
+  </section>
+
+  <section id="more">
+    <h2>The rest of the deck</h2>
+    <a id="fan" href="gallery.html" aria-label="Open the gallery"></a>
+    <div><p></p><a class="btn" href="gallery.html">Pick a card</a></div>
   </section>
 
   <section id="making">
@@ -46,23 +52,14 @@
 
   <section id="end">
     <h2>Again?</h2>
-    <p>The last frame is the first frame, so the film can run forever.</p>
-    <button class="btn" data-play="0">Play from the top</button>
+    <p>One red ball falls through eight rooms, and the last frame is the first one, so it can run forever.</p>
+    <button class="btn" data-film>Play the long one, 1:04</button>
     <footer><a href="https://github.com/Khushipawar37/framebreak">Source on GitHub</a><span>Picture and sound made in code with Blender and Python.</span></footer>
   </section>
 </main>
 
-<dialog id="player" aria-label="Film player">
-  <video playsinline loop preload="none" poster="media/pins.jpg"></video>
-  <div id="bar">
-    <button id="pp">Pause</button>
-    <div id="track" role="slider" tabindex="0" aria-label="Film position" aria-valuemin="0" aria-valuemax="64" aria-valuenow="0"><i></i></div>
-    <span id="now"></span>
-    <button id="mute">Mute</button>
-    <button id="full">Full screen</button>
-    <button id="close">Close</button>
-  </div>
-</dialog>
+<script src="clips.js"></script>
+<script src="player.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
