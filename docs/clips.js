@@ -16,7 +16,7 @@ const CLIPS = [
   {"id": "saturn", "name": "Saturn", "text": "A slow pass over the rings, close enough to see the rocks.", "bg": "#e2b06a", "ink": "#231508", "thumb": 150, "x": 50},
   {"id": "boat", "name": "Paper boat", "text": "One folded sheet against a whole ocean.", "bg": "#f08a3c", "ink": "#35103f", "thumb": 200, "x": 50, "soon": true},
   {"id": "rain", "name": "Rain", "text": "The city through a wet window, waiting for the lights to change.", "bg": "#3b2147", "ink": "#ffdcae", "thumb": 100, "x": 50},
-  {"id": "door", "name": "Door", "text": "It stands alone in the desert. It does not lead to more desert.", "bg": "#e39a5c", "ink": "#2c0f4a", "thumb": 200, "x": 58, "soon": true},
+  {"id": "door", "name": "Door", "text": "It stands alone in the desert. It does not lead to more desert.", "bg": "#e39a5c", "ink": "#2c0f4a", "thumb": 200, "x": 58},
   {"id": "balloons", "name": "Balloons", "text": "Up before the sun, drifting over the valley.", "bg": "#f7b58c", "ink": "#5a1836", "thumb": 120, "x": 50},
   {"id": "jelly", "name": "Jellyfish", "text": "Five lamps that learned to swim.", "bg": "#062a4f", "ink": "#ffb4d6", "thumb": 120, "x": 50},
   {"id": "watch", "name": "Watch", "text": "Three hundred years of clever, ticking on a wrist.", "bg": "#2b2320", "ink": "#f2c98a", "thumb": 120, "x": 50},
