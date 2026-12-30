@@ -18,7 +18,7 @@ const CLIPS = [
   {"id": "rain", "name": "Rain", "text": "The city through a wet window, waiting for the lights to change.", "bg": "#3b2147", "ink": "#ffdcae", "thumb": 100, "x": 50, "soon": true},
   {"id": "door", "name": "Door", "text": "It stands alone in the desert. It does not lead to more desert.", "bg": "#e39a5c", "ink": "#2c0f4a", "thumb": 200, "x": 58, "soon": true},
   {"id": "balloons", "name": "Balloons", "text": "Up before the sun, drifting over the valley.", "bg": "#f7b58c", "ink": "#5a1836", "thumb": 120, "x": 50},
-  {"id": "jelly", "name": "Jellyfish", "text": "Five lamps that learned to swim.", "bg": "#062a4f", "ink": "#ffb4d6", "thumb": 120, "x": 50, "soon": true},
+  {"id": "jelly", "name": "Jellyfish", "text": "Five lamps that learned to swim.", "bg": "#062a4f", "ink": "#ffb4d6", "thumb": 120, "x": 50},
   {"id": "watch", "name": "Watch", "text": "Three hundred years of clever, ticking on a wrist.", "bg": "#2b2320", "ink": "#f2c98a", "thumb": 120, "x": 50},
   {"id": "donut", "name": "Donut", "text": "Glaze first, then an irresponsible amount of sprinkles.", "bg": "#ff9db0", "ink": "#6b0d36", "thumb": 220, "x": 50},
   {"id": "domino", "name": "Dominoes", "text": "One push, and the whole spiral goes.", "bg": "#f3efe6", "ink": "#c51f4f", "thumb": 150, "x": 50, "soon": true},
