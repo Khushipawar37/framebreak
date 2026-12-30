@@ -16,7 +16,7 @@ const CLIPS = [
   {"id": "vinyl", "name": "Vinyl", "text": "The needle finds the groove and the room warms up.", "bg": "#c2264b", "ink": "#ffe9dc", "thumb": 120, "x": 60},
   {"id": "saturn", "name": "Saturn", "text": "A slow pass over the rings, close enough to see the rocks.", "bg": "#e2b06a", "ink": "#231508", "thumb": 150, "x": 50},
   {"id": "cabin", "name": "Cabin", "text": "Snow all night, and one house still lit.", "bg": "#1a2f66", "ink": "#ffc27a", "thumb": 200, "x": 62},
-  {"id": "boat", "name": "Paper boat", "text": "One folded sheet against a whole ocean.", "bg": "#f08a3c", "ink": "#35103f", "thumb": 200, "x": 50, "soon": true},
+  {"id": "boat", "name": "Paper boat", "text": "One folded sheet against a whole ocean.", "bg": "#f08a3c", "ink": "#35103f", "thumb": 200, "x": 50},
   {"id": "cranes", "name": "Paper cranes", "text": "Four dozen folded birds, crossing the sun.", "bg": "#f06a50", "ink": "#3d0a14", "thumb": 120, "x": 50},
   {"id": "beans", "name": "Coffee", "text": "Dark roast, dropped by the handful.", "bg": "#7a3c1c", "ink": "#ffe6cc", "thumb": 100, "x": 50},
   {"id": "city", "name": "Night city", "text": "Every window is somebody still awake.", "bg": "#131a45", "ink": "#ffc46b", "thumb": 150, "x": 50},
