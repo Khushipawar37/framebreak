@@ -5,7 +5,7 @@ const CLIPS = [
   {"id": "donut", "name": "Donut", "text": "Glaze first, then an irresponsible amount of sprinkles.", "bg": "#ff9db0", "ink": "#6b0d36", "thumb": 220, "x": 50},
   {"id": "watch", "name": "Watch", "text": "Three hundred years of clever, ticking on a wrist.", "bg": "#2b2320", "ink": "#f2c98a", "thumb": 120, "x": 50},
   {"id": "jelly", "name": "Jellyfish", "text": "Five lamps that learned to swim.", "bg": "#062a4f", "ink": "#ffb4d6", "thumb": 120, "x": 50},
-  {"id": "domino", "name": "Dominoes", "text": "One push, and the whole spiral goes.", "bg": "#f3efe6", "ink": "#c51f4f", "thumb": 150, "x": 50, "soon": true},
+  {"id": "domino", "name": "Dominoes", "text": "One push, and the whole spiral goes.", "bg": "#f3efe6", "ink": "#c51f4f", "thumb": 150, "x": 50},
   {"id": "fuzz", "name": "Fuzz", "text": "It grows a coat, opens its eyes, looks around, then shakes it all off.", "bg": "#f585a3", "ink": "#4a0716", "thumb": 110, "x": 50},
   {"id": "lanterns", "name": "Lanterns", "text": "Paper, a flame, and a sky full of wishes.", "bg": "#1d2352", "ink": "#ffcf8f", "thumb": 130, "x": 50},
   {"id": "chess", "name": "Chess", "text": "One square forward, and the whole board goes quiet.", "bg": "#d9a066", "ink": "#2a1208", "thumb": 150, "x": 50},
