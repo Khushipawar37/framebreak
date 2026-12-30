@@ -29,4 +29,4 @@ const CLIPS = [
   {"id": "stairs", "name": "Stairs", "text": "One step per beat, down a staircase with no bottom.", "bg": "#a48be0", "ink": "#2a0f52", "thumb": 100, "x": 32},
   {"id": "puff", "name": "Puff", "text": "Flat foil letters fill with air, one for each landing.", "bg": "#4f8df7", "ink": "#0a1550", "thumb": 170, "x": 50},
   {"id": "again", "name": "Again", "text": "It bursts, spells out what happens next, and pulls itself together.", "bg": "#2b0f96", "ink": "#ffd9e6", "thumb": 130, "x": 50}
-].filter(c => !c.soon);
+];
