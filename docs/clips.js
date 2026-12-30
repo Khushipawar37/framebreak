@@ -11,7 +11,7 @@ const CLIPS = [
   {"id": "again", "name": "Again", "text": "It bursts, spells out what happens next, and pulls itself together.", "bg": "#2b0f96", "ink": "#ffd9e6", "thumb": 130, "x": 50},
   {"id": "chess", "name": "Chess", "text": "One square forward, and the whole board goes quiet.", "bg": "#d9a066", "ink": "#2a1208", "thumb": 150, "x": 50},
   {"id": "vinyl", "name": "Vinyl", "text": "The needle finds the groove and the room warms up.", "bg": "#c2264b", "ink": "#ffe9dc", "thumb": 120, "x": 60},
-  {"id": "diamond", "name": "Diamond", "text": "One stone, turning slowly, throwing colour at everything.", "bg": "#0c2a4d", "ink": "#dff6ff", "thumb": 20, "x": 42, "soon": true},
+  {"id": "diamond", "name": "Diamond", "text": "One stone, turning slowly, throwing colour at everything.", "bg": "#0c2a4d", "ink": "#dff6ff", "thumb": 20, "x": 42},
   {"id": "lanterns", "name": "Lanterns", "text": "Paper, a flame, and a sky full of wishes.", "bg": "#1d2352", "ink": "#ffcf8f", "thumb": 130, "x": 50},
   {"id": "saturn", "name": "Saturn", "text": "A slow pass over the rings, close enough to see the rocks.", "bg": "#e2b06a", "ink": "#231508", "thumb": 150, "x": 50},
   {"id": "boat", "name": "Paper boat", "text": "One folded sheet against a whole ocean.", "bg": "#f08a3c", "ink": "#35103f", "thumb": 200, "x": 50, "soon": true},
