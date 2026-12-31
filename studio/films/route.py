@@ -84,7 +84,7 @@ def plane_mesh():
     slab([(-.33, 0, .04), (-.46, 0, .19), (-.5, 0, .19), (-.47, 0, .03)], .008, (0, 1, 0)); return mesh('jet', vs, fs)
 
 def build(s):
-    stage.length(SEC); SUNS.clear(); s.cycles.samples = 28; s.cycles.max_bounces = 4; s.cycles.transparent_max_bounces = 12
+    stage.length(SEC); SUNS.clear(); s.cycles.samples = int(os.environ.get('SPP', 10)); s.cycles.max_bounces = 4; s.cycles.transparent_max_bounces = 12
     s.view_settings.view_transform = 'AgX'; s.view_settings.look = 'AgX - Medium High Contrast'; s.view_settings.exposure = .35
     world((0, 0, 0), 1); w = s.world; c = node(w, 'TexCoord'); vo = node(w, 'TexVoronoi', Scale=300.); wire(w, c.outputs['Generated'], vo.inputs['Vector']); wn = node(w, 'TexWhiteNoise'); wire(w, vo.outputs['Position'], wn.inputs[0]); st = ramp(w, vo.outputs['Distance'], [(0, (1,)*3), (.05, (0,)*3)])
     wire(w, M(w, 'MULTIPLY', st, M(w, 'POWER', wn.outputs['Value'], 7.)), w.node_tree.nodes['Background'].inputs[0])

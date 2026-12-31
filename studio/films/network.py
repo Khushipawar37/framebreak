@@ -17,7 +17,7 @@ L1, L2 = ring(16, LY[1], .72, 4), ring(16, LY[2], .72, 4); L3 = np.array([((i-4.
 T = dict(draw=(.9, 3.6), f1=(5.0, 7.0), f2=(8.6, 10.2), f3=(11.6, 13.0), win=13.6)
 
 def build(s):
-    stage.length(SEC); s.cycles.samples = 24; s.view_settings.view_transform = 'AgX'; s.view_settings.look = 'AgX - Medium High Contrast'; s.cycles.max_bounces = 5
+    stage.length(SEC); s.cycles.samples = int(os.environ.get('SPP', 12)); s.view_settings.view_transform = 'AgX'; s.view_settings.look = 'AgX - Medium High Contrast'; s.cycles.max_bounces = 5
     sky([(-1, srgb('#07040f')), (0, srgb('#140a26')), (.35, srgb('#0b0717')), (1, srgb('#050309'))], .7)
     fl = mat('floor', srgb('#0b0814'), .22, Specular_IOR_Level=.6); h = noise_tex(fl, 1.2, 6, .6); rough_var(fl, h, .14, .34); obj('floor', mesh('floor', [(-60, -30, -1.75), (60, -30, -1.75), (60, 60, -1.75), (-60, 60, -1.75)], [(0, 1, 2, 3)]), fl)
     hot, cool = srgb('#ff8a2a'), srgb('#4a63ff')

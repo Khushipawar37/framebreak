@@ -10,7 +10,7 @@ def apart(t, i):
     a = OPEN[0]+i*.13; b = OPEN[1]-.0+(5-i)*.05; u = min(1, max(0, (t-a)/1.5)); v = min(1, max(0, (t-b)/.85)); return (1-(1-u)**4)*(1-v*v*v*(v*(v*6-15)+10))
 
 def build(s, plates=True):
-    stage.length(SEC); s.cycles.samples = 40; s.view_settings.view_transform = 'AgX'; s.view_settings.look = 'AgX - Medium High Contrast'; s.view_settings.exposure = .25
+    stage.length(SEC); s.cycles.samples = int(os.environ.get('SPP', 16)); s.view_settings.view_transform = 'AgX'; s.view_settings.look = 'AgX - Medium High Contrast'; s.view_settings.exposure = .25
     # materials
     paint = mat('paint', srgb('#1f4a3c'), .34, Metallic=.85, Coat_Weight=.35, Coat_Roughness=.25); bump(paint, noise_tex(paint, 420, 2, .5), .05, .002)
     spun = mat('spun', srgb('#2a5f4d'), .26, Metallic=1., Anisotropic=.75); tg = node(spun, 'Tangent'); tg.direction_type = 'RADIAL'; tg.axis = 'Z'; wire(spun, tg.outputs[0], bsdf(spun).inputs['Tangent']); c = node(spun, 'TexCoord'); L = node(spun, 'VectorMath', operation='LENGTH'); wire(spun, c.outputs['Object'], L.inputs[0]); q = node(spun, 'TexNoise', noise_dimensions='1D', Scale=190., Detail=3.); wire(spun, L.outputs['Value'], q.inputs['W']); bump(spun, q.outputs[0], .10, .002)

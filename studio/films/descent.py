@@ -26,7 +26,7 @@ def on(t):
 def rest(q, r=RB): g = grad(q); n = np.array((-g[0], -g[1], 1.)); n /= np.linalg.norm(n); return np.array((q[0], q[1], Zh(*q)))+n*r
 
 def build(s):
-    stage.length(SEC); s.cycles.samples = 32; s.view_settings.view_transform = 'AgX'; s.view_settings.look = 'AgX - Medium High Contrast'
+    stage.length(SEC); s.cycles.samples = int(os.environ.get('SPP', 12)); s.view_settings.view_transform = 'AgX'; s.view_settings.look = 'AgX - Medium High Contrast'
     sky([(-1, srgb('#f3cdb4')), (0, srgb('#ffd9bf')), (.25, srgb('#f7a98f')), (1, srgb('#8f6fae'))], .75)
     m = mat('land', (1, 1, 1), .42, Coat_Weight=.25, Coat_Roughness=.2); c = node(m, 'TexCoord'); sp = node(m, 'SeparateXYZ'); wire(m, c.outputs['Object'], sp.inputs[0]); mr = node(m, 'MapRange'); top = float(Zh(_X, _Y).max()); mr.inputs['From Max'].default_value = 3.0; wire(m, sp.outputs['Z'], mr.inputs['Value'])
     col = ramp(m, mr.outputs[0], [(0, srgb('#0b3b4f')), (.12, srgb('#12707a')), (.3, srgb('#3fb59a')), (.5, srgb('#ffd98f')), (.72, srgb('#ff7f50')), (1, srgb('#c22f5c'))])
