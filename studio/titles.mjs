@@ -1,0 +1,21 @@
+// Draw a film's titles (or a whole motion-graphics film) in headless Chrome, one PNG per frame.
+// node titles.mjs <film> all | <frame,frame,...>     page: films/<film>.html, which defines SEC and draw(t)
+import { spawn } from 'node:child_process'; import { mkdirSync, writeFileSync, existsSync, readFileSync, createReadStream, rmSync } from 'node:fs'; import { createServer } from 'node:http'; import { homedir, tmpdir } from 'node:os'; import { dirname, join, normalize } from 'node:path'; import { fileURLToPath } from 'node:url';
+const [film, which = 'all'] = process.argv.slice(2), WORK = process.env.FB_WORK || join(homedir(), '.cache/framebreak'), here = dirname(fileURLToPath(import.meta.url));
+const out = join(WORK, which === 'all' ? 'titles' : 'stills', which === 'all' ? film : film + '-t'); mkdirSync(out, { recursive: true });
+const srv = createServer((q, r) => { const u = normalize(decodeURIComponent(q.url.split('?')[0])); for (const f of [join(here, 'films', u), join(here, '../docs', u), join(WORK, u)]) if (existsSync(f)) { r.setHeader('Content-Type', f.endsWith('.html') ? 'text/html' : f.endsWith('.css') ? 'text/css' : f.endsWith('.js') ? 'text/javascript' : f.endsWith('.json') ? 'application/json' : 'application/octet-stream'); return createReadStream(f).pipe(r); } r.statusCode = 404; r.end(); }).listen(0, '127.0.0.1');
+await new Promise(r => srv.on('listening', r)); const port = srv.address().port;
+const WORKERS = which === 'all' ? 4 : 1, prof = join(tmpdir(), `titles-${process.pid}`);
+const ch = spawn('google-chrome', ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${prof}`, '--no-first-run', '--hide-scrollbars', '--force-device-scale-factor=1', '--force-color-profile=srgb', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+const ws = await new Promise(r => { let b = ''; ch.stderr.on('data', d => { b += d; const m = b.match(/ws:\/\/\S+/); if (m) r(m[0]); }); });
+const sock = new WebSocket(ws); await new Promise(r => sock.onopen = r); let id = 0; const wait = new Map();
+sock.onmessage = m => { const d = JSON.parse(m.data); if (d.id) { const w = wait.get(d.id); wait.delete(d.id); d.error ? w[1](new Error(d.error.message)) : w[0](d.result); } else if (d.method === 'Runtime.exceptionThrown') console.error(d.params.exceptionDetails.exception?.description); };
+const cmd = (method, params = {}, sessionId) => new Promise((a, b) => { wait.set(++id, [a, b]); sock.send(JSON.stringify({ id, method, params, sessionId })); });
+const pages = await Promise.all(Array.from({ length: WORKERS }, async () => {
+  const { targetId } = await cmd('Target.createTarget', { url: 'about:blank' }), { sessionId: s } = await cmd('Target.attachToTarget', { targetId, flatten: true });
+  await cmd('Runtime.enable', {}, s); await cmd('Page.enable', {}, s); await cmd('Emulation.setDeviceMetricsOverride', { width: 1920, height: 1080, deviceScaleFactor: 1, mobile: false }, s); await cmd('Emulation.setDefaultBackgroundColorOverride', { color: { r: 0, g: 0, b: 0, a: 0 } }, s);
+  await cmd('Page.navigate', { url: `http://127.0.0.1:${port}/${film}.html` }, s);
+  for (let i = 0; i < 100; i++) { const r = await cmd('Runtime.evaluate', { expression: 'window.ready===true' }, s); if (r.result.value) break; await new Promise(r => setTimeout(r, 100)); if (i === 99) throw new Error('page never became ready'); } return s; }));
+const sec = (await cmd('Runtime.evaluate', { expression: 'SEC' }, pages[0])).result.value, frames = which === 'all' ? Array.from({ length: Math.round(sec * 30) }, (_, i) => i) : which.split(',').map(Number); let k = 0;
+await Promise.all(pages.map(async s => { while (k < frames.length) { const f = frames[k++]; const e = await cmd('Runtime.evaluate', { expression: `draw(${f}/30)`, awaitPromise: true }, s); if (e.exceptionDetails) throw new Error(e.exceptionDetails.exception.description); const { data } = await cmd('Page.captureScreenshot', { format: 'png', optimizeForSpeed: true }, s); writeFileSync(join(out, String(f).padStart(4, '0') + '.png'), Buffer.from(data, 'base64')); } }));
+console.log(film, frames.length, 'title frames'); ch.kill(); srv.close(); sock.close(); setTimeout(() => { rmSync(prof, { recursive: true, force: true }); process.exit(0); }, 400);

@@ -1,0 +1,3 @@
+@font-face{font-family:Archivo;src:url(/fonts/archivo.woff2);font-weight:100 900;font-stretch:62% 125%}
+*{box-sizing:border-box;margin:0}html,body{width:1920px;height:1080px;overflow:hidden;background:transparent;font-family:Archivo;color:#fff}
+.mask{position:absolute;overflow:hidden;white-space:nowrap}

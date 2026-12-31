@@ -1,0 +1,27 @@
+<!DOCTYPE html><meta charset="utf-8"><link rel="stylesheet" href="common.css"><script src="common.js"></script>
+<style>
+.big{left:110px;font-weight:800;font-stretch:88%;font-size:150px;line-height:1.12;letter-spacing:-.035em}
+#city{position:absolute;left:0;top:0}#city .big{top:812px}
+.sub{left:118px;font-weight:500;font-size:34px;line-height:1.3;color:#ffd9b8}
+#count{position:absolute;right:110px;bottom:92px;text-align:right;font-variant-numeric:tabular-nums}#count b{font-weight:800;font-stretch:88%;font-size:92px;letter-spacing:-.03em;line-height:1}#count span{font-weight:500;font-size:34px;color:#ffd9b8;margin-left:14px}
+.pin{position:absolute;left:0;top:0;font-weight:650;font-size:27px;white-space:nowrap;text-shadow:0 1px 10px #0009}
+#shade{position:absolute;inset:0;background:linear-gradient(0deg,#0009,#0000 34%)}
+</style><div id="shade"></div><script>
+let SEC = 24, D, pins, cities, leg, c1, c2, c3, e1, e2, cnt;
+Promise.all([fetch('route.json').then(r => r.json()), document.fonts.load('800 100px Archivo')]).then(([d]) => { D = d;
+  const box = el('div', '', ''); box.id = 'city';
+  cities = d.names.map(n => line('big', n, box)); leg = d.leg.map((l, i) => { const o = line('sub', `${km(l)} km from ${d.names[i]}`, box); o.style.top = '978px'; return o; });
+  c1 = line('big', 'Around the world', box); c2 = line('sub', 'Seven flights, starting and ending in Delhi', box); c1.style.top = '812px'; c2.style.top = '978px';
+  e1 = line('big', `${km(d.total)} km`, box); e2 = line('sub', 'Seven flights, and home again', box); e1.style.top = '812px'; e2.style.top = '978px';
+  cnt = el('div', '', '<b></b><span>km</span>'); cnt.id = 'count'; pins = d.names.slice(0, 7).map(n => el('div', 'pin', n)); document.fonts.ready.then(() => window.ready = true); });
+function draw(t) {
+  const f = D.frames[Math.min(D.frames.length - 1, Math.round(t * 30))], S = D.stops, T1 = S[7];
+  show(c1, t, .5, 2.9); show(c2, t, .65, 2.95);
+  cities.forEach((c, i) => { const a = i ? S[i] - .55 : S[0] - .35, b = i < 7 ? (i ? S[i] : S[0]) + .95 : T1 + .75; show(c, t, a, b, .5); if (i) show(leg[i - 1], t, a + .1, b + .04, .5); });
+  show(e1, t, T1 + 1.1, SEC + 9); show(e2, t, T1 + 1.25, SEC + 9);
+  cnt.querySelector('b').textContent = km(f.km); cnt.style.opacity = ss(S[0] - .1, S[0] + .3, t) * (1 - ss(T1 + .5, T1 + .9, t));
+  document.querySelector('#shade').style.opacity = ss(.3, .9, t);
+  // names stay pinned to the ground, except the one being announced
+  pins.forEach((p, i) => { const [x, y, v] = f.c[i], here = i ? S[i] : S[0]; const o = ss(.0, .05, v) * ss(here + .8, here + 1.2, t) * (y < 800 || x > 900 ? 1 : 0) * (i === 0 ? 1 - ss(S[7] - .9, S[7] - .5, t) + ss(S[7] + 1.2, S[7] + 1.6, t) : 1); p.style.opacity = o; p.style.transform = `translate(${x + 22}px,${y - 16}px)`; });
+}
+</script>

@@ -37,6 +37,10 @@ def reset(samples=40, scale=100):
     bpy.context.preferences.edit.keyframe_new_interpolation_type = 'LINEAR'
     return s
 
+def length(seconds):
+    """Films that need more than eight seconds say so first thing in build()."""
+    global N; N = round(seconds*FPS); bpy.context.scene.frame_end = N-1
+
 def link(o): bpy.context.scene.collection.objects.link(o); return o
 
 def mat(name, color, rough=.45, **k):
