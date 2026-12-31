@@ -1,0 +1,8 @@
+<!DOCTYPE html><meta charset="utf-8"><link rel="stylesheet" href="common.css"><script src="common.js"></script>
+<style>.h{left:110px;font-weight:800;font-stretch:88%;font-size:104px;line-height:1.14;letter-spacing:-.032em}.s{left:114px;font-weight:550;font-size:42px;line-height:1.35;color:#ffc98a}
+.blue{color:#9db0ff}#shade{position:absolute;inset:0;background:linear-gradient(0deg,#050210e0,#05021000 42%)}</style><div id="shade"></div><script>
+const SEC = 20, L = [[.4, 3.5, ['This is how a machine reads.'], ''], [3.7, 5.3, ['It gets 784 dots of light.'], ''], [5.5, 8.5, ['Each neuron adds up', 'the dots it cares about.'], '<span>Orange says yes.</span> <span class="blue">Blue says no.</span>'], [8.7, 11.6, ['The next layer', 'mixes those clues.'], ''], [13.3, 16.5, ['It is a 3.'], '99.9% sure, and it had never seen this one before.'], [17.5, 99, ['Nobody wrote a rule.'], '42 neurons learned it from 60,000 examples. They get 96 in 100 right.']];
+const R = L.map(([a, b, h, s]) => { const bottom = 984, sy = s ? 60 : 0, o = h.map((x, i) => { const e = line('h', x); e.style.top = bottom - sy - (h.length - i) * 116 + 'px'; return e; }); const e = s && line('s', s); if (e) e.style.top = bottom - 46 + 'px'; return [a, b, o, e]; });
+Promise.all([document.fonts.load('800 100px Archivo'), document.fonts.load('550 40px Archivo')]).then(() => window.ready = true);
+function draw(t) { for (const [a, b, o, e] of R) { o.forEach((x, i) => show(x, t, a + i * .1, b)); if (e) show(e, t, a + .35, b); } }
+</script>

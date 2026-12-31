@@ -1,0 +1,12 @@
+<!DOCTYPE html><meta charset="utf-8"><link rel="stylesheet" href="common.css"><script src="common.js"></script>
+<style>.h{left:110px;top:868px;font-weight:800;font-stretch:88%;font-size:104px;line-height:1.14;letter-spacing:-.032em;color:#fff3e4}.o{color:#17382d}
+.n{left:0;width:1920px;text-align:center;top:590px;font-weight:800;font-stretch:88%;font-size:138px;line-height:1.1;letter-spacing:-.045em;color:#17382d}.k{left:0;width:1920px;text-align:center;top:952px;font-weight:600;font-size:46px;line-height:1.35;color:#17382d}
+.p{position:absolute;left:0;top:0;color:#17382d}.p i{position:absolute;left:-1px;width:3px;background:#17382d;transform-origin:0 0}.p div{position:absolute;left:0;transform:translateX(-50%);text-align:center;white-space:nowrap}.p b{display:block;font-weight:800;font-stretch:88%;font-size:44px;letter-spacing:-.02em;line-height:1.1}.p span{font-weight:600;font-size:27px}</style><body><script>
+const SEC = 20, NOTE = ['spun aluminium', '30 hours', 'cancels the noise', 'moves the air', 'keeps dust out', 'soft leather'], H = [['Spun metal', .45, 2.15], ['Stitched leather', 2.3, 3.95], ['Made to be worn all day', 4.1, 5.75]].map(([s, a, b]) => [line('h', s), a, b]), open_ = line('h o', 'Look inside'), nm = line('n', 'Hush'), kick = line('k', 'Headphones that do not exist. Yet.');
+let D, P; Promise.all([fetch('hush.json').then(r => r.json()), document.fonts.load('800 100px Archivo'), document.fonts.load('600 40px Archivo')]).then(([d]) => { D = d; P = d.names.map((n, i) => el('div', 'p', `<i></i><div><b>${n}</b><span>${NOTE[i]}</span></div>`)); window.ready = true; });
+function draw(t) {
+  for (const [o, a, b] of H) show(o, t, a, b, .55); show(open_, t, 6.4, 8.2); show(nm, t, 15.2, 99, .9); show(kick, t, 15.7, 99, .9);
+  const f = D.frames[Math.min(D.frames.length - 1, Math.round(t * 30))];
+  P.forEach((p, i) => { const a = 8.5 + i * .14, k = out(a, a + .6, t) * (1 - ss(12.75, 13.05, t)), up = i % 2 === 0, len = 74; p.style.opacity = clamp(k * 1.5); p.style.transform = `translate(${f[i][0]}px,${f[i][1] + (up ? -16 : 16)}px)`; const l = p.children[0], d = p.children[1]; l.style.height = len + 'px'; l.style.transform = `scaleY(${(up ? -1 : 1) * k})`; if (i === 4) { d.style.transform = 'none'; d.style.textAlign = 'left'; d.style.left = '-2px'; } d.style.top = up ? `${-len - 92 + (1 - k) * 20}px` : `${len + 8 - (1 - k) * 20}px`; });
+}
+</script>
