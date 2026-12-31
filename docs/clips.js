@@ -3,7 +3,7 @@
    sec the length when it is not eight seconds. Those longer films carry titles, so they are never cropped. */
 const CLIPS = [
   {"id": "route", "name": "Around the world", "text": "Seven flights, 34,508 kilometres, and home to Delhi. Real maps, real distances.", "bg": "#04060d", "ink": "#ffd9b8", "thumb": 290, "x": 50, "sec": 24},
-  {"id": "hush", "name": "Hush", "text": "A pair of headphones, taken apart in the air and put back together.", "bg": "#e3b086", "ink": "#17382d", "thumb": 330, "x": 50, "sec": 20, "soon": true},
+  {"id": "hush", "name": "Hush", "text": "A pair of headphones, taken apart in the air and put back together.", "bg": "#e3b086", "ink": "#17382d", "thumb": 330, "x": 50, "sec": 20},
   {"id": "network", "name": "How a machine reads", "text": "A small neural network looks at a handwritten 3. Every line is a real signal inside it.", "bg": "#07040f", "ink": "#ffc98a", "thumb": 590, "x": 50, "sec": 20},
   {"id": "send", "name": "You tap Send", "text": "Follow one message through the air, under the sea and into another phone.", "bg": "#2a1b5a", "ink": "#ffe08a", "thumb": 425, "x": 50, "sec": 26},
   {"id": "words", "name": "One word at a time", "text": "What a chatbot really does before it answers you.", "bg": "#1f35e0", "ink": "#ffd23c", "thumb": 255, "x": 50, "sec": 24},
@@ -36,4 +36,4 @@ const CLIPS = [
   {"id": "stairs", "name": "Stairs", "text": "One step per beat, down a staircase with no bottom.", "bg": "#a48be0", "ink": "#2a0f52", "thumb": 100, "x": 32},
   {"id": "puff", "name": "Puff", "text": "Flat foil letters fill with air, one for each landing.", "bg": "#4f8df7", "ink": "#0a1550", "thumb": 170, "x": 50},
   {"id": "again", "name": "Again", "text": "It bursts, spells out what happens next, and pulls itself together.", "bg": "#2b0f96", "ink": "#ffd9e6", "thumb": 130, "x": 50}
-].filter(c => !c.soon);   // soon: still rendering
+];

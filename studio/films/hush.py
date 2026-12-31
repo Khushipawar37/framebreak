@@ -92,14 +92,14 @@ def cams(s):
 def track(s):
     """Screen positions of each part, for the callouts."""
     from bpy_extras.object_utils import world_to_camera_view as w2c
-    build(s); cam = s.timeline_markers[-1].camera; out = []
+    build(s); cam = s.timeline_markers[-1].camera; out = []; gap = []; ring = [(.87*math.cos(a), 1.02*math.sin(a)) for a in np.linspace(0, 2*math.pi, 48)]
     Z = [.33, .19, .10, -.05, -.15, -.33]; R_ = [.80, .60, .70, .66, .86, .86]
     for f in range(stage.N):
         s.frame_set(f); t = f/30; row = []
         for i, (_, d) in enumerate(PARTS):
             x = CX+Z[i]+d*apart(t, i); a = w2c(s, cam, Vector((x, 0, R_[i]*1.17*(1 if i % 2 == 0 else -1)))); row.append([round(a.x*1920, 1), round((1-a.y)*1080, 1)])
-        out.append(row)
-    json.dump(dict(names=[p[0] for p in PARTS], open=OPEN, frames=out), open(f'{WORK}/hush.json', 'w'))
+        out.append(row); edge = lambda sg: [w2c(s, cam, Vector((sg*(CX-k), y, z))).x*1920 for k in (.16, .34, .50) for y, z in ring]; gap.append([round(max(edge(-1))), round(min(edge(1)))])   # the space between the cushions, where the name goes
+    json.dump(dict(names=[p[0] for p in PARTS], open=OPEN, frames=out, gap=gap), open(f'{WORK}/hush.json', 'w'))
 
 if __name__ == '__main__':
     if sys.argv[1:2] == ['track']: track(reset())
