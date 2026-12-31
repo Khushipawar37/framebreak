@@ -5,7 +5,7 @@ const cards = new Map([...deck.children].map(li => [li.dataset.id, li]));
 
 /* Every fifth place on the wall is a wide one, which fills two, three and four columns without holes. */
 function lay() {
-  order.forEach((c, i) => { const li = cards.get(c.id); li.classList.toggle('wide', i % 5 === 0 && i < 20); li.style.setProperty('--r', ((i * 137) % 7 - 3) * .45 + 'deg'); deck.append(li); });
+  order.forEach((c, i) => { const li = cards.get(c.id); li.classList.toggle('wide', i % 5 === 0); li.style.setProperty('--r', ((i * 137) % 7 - 3) * .45 + 'deg'); deck.append(li); });
 }
 /* Cards fly from where they were (or from the pile) to their place. */
 function deal(from, gap = 38) {

@@ -22,6 +22,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .room .cap{display:grid;grid-template-columns:auto minmax(0,34ch) auto;gap:clamp(16px,4vw,64px);align-items:center;justify-content:space-between;padding:clamp(14px,2.2vh,26px) var(--pad);min-height:clamp(120px,19vh,190px)}
 .room h2{font-size:clamp(3.4rem,9vw,8.6rem)}.room p{font-size:clamp(1rem,1.35vw,1.3rem);line-height:1.35;font-weight:600}
 .room .btn{background:var(--t);color:var(--c)}
+/* the explaining films carry titles, so they are shown whole, on a slim caption */
+.room.whole video{object-fit:contain;object-position:50% 50%}.room.whole .pic{background-size:contain;background-position:50% 50%;background-repeat:no-repeat}
+.room.whole .cap{min-height:0;padding-block:clamp(12px,1.8vh,20px)}.room.whole h2{font-size:clamp(2rem,4.3vw,4.6rem)}
 #ball{position:absolute;left:50%;top:44%;width:100px;height:100px;margin:-50px;border-radius:50%;background:var(--red);transform:scale(0);will-change:transform}
 #intro{position:absolute;inset:0;padding:var(--pad);display:flex;flex-direction:column;justify-content:space-between;gap:24px;color:var(--paper);will-change:opacity,transform}
 #intro h1{font-size:clamp(3.2rem,10.9vw,13rem)}
@@ -85,6 +88,7 @@ html:has(.wall){background:var(--paper);overflow-x:clip}
 .home{color:inherit;font-weight:900;font-stretch:112%;font-size:1.35rem;letter-spacing:-.03em;text-decoration:none}
 .wall .btn{background:var(--on);color:var(--wall);transition:transform .25s cubic-bezier(.3,1.8,.5,1),background .45s,color .45s}
 .wall h1{font-size:clamp(3.6rem,15.2vw,17rem);padding:clamp(12px,3vw,48px) var(--pad) 0;margin-left:-.04em}
+.lead a{color:inherit;text-underline-offset:.2em}
 .wall .lead{margin:clamp(16px,2vw,28px) var(--pad) clamp(36px,5vw,72px)}
 #deck{list-style:none;padding:0 var(--pad);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.5vw,24px)}
 #deck li{position:relative;rotate:var(--r)}#deck li.wide{grid-column:span 2}#deck li:hover,#deck li:focus-within{z-index:3;rotate:0deg}#deck li{transition:rotate .35s cubic-bezier(.3,1.8,.5,1)}
@@ -104,9 +108,9 @@ html:has(.wall){background:var(--paper);overflow-x:clip}
 
 @media(max-width:760px){
   .room .cap{grid-template-columns:1fr auto;gap:8px 16px;padding-bottom:22px}.room .cap h2{grid-column:1/-1}
-  .room h2{font-size:min(15.5vw,6rem)}.room .btn span{display:none}
+  .room h2{font-size:min(15.5vw,6rem)}.room.whole h2{font-size:min(9.6vw,4rem)}.room .btn span{display:none}
   #fan span{width:46vw;margin:0 -12vw}
-  #intro h1{font-size:19vw}#dots{right:4px}
+  #intro h1{font-size:19vw}#dots{right:auto;left:50%;top:max(10px,env(safe-area-inset-top));transform:translateX(-50%);grid-auto-flow:column}
   #bar{flex-direction:column;align-items:stretch}#keys{justify-content:space-between;gap:0 14px}#screen{margin:12px 0}
   #deck{grid-template-columns:repeat(2,minmax(0,1fr))}.card .pic{height:44vw}.wide .card .pic{height:52vw}
 }

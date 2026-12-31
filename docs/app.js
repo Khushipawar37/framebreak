@@ -1,17 +1,17 @@
 const ROOMS = CLIPS.slice(0, 8), REST = CLIPS.slice(8);
-const FACTS = [[(CLIPS.length * 240).toLocaleString('en'), 'frames, each one path-traced at 1920 × 1080'], ['34,000', 'strands of fur, combed again on every frame'], [String(CLIPS.length), 'soundtracks, every note and knock synthesised'], ['0', 'stock clips, sampled sounds or 3D models from elsewhere']];
+const FACTS = [[CLIPS.reduce((n, c) => n + (c.sec || 8) * 30, 0).toLocaleString('en'), 'frames, all made at 1920 × 1080'], ['34,000', 'strands of fur, combed again on every frame'], [String(CLIPS.length), 'soundtracks, every note and knock synthesised'], ['0', 'stock clips, sampled sounds or 3D models from elsewhere. The only borrowed pictures are the maps of the Earth']];
 const $ = s => document.querySelector(s), N = ROOMS.length;
 const tour = $('#tour'), ball = $('#ball'), intro = $('#intro'), dots = $('#dots');
 tour.style.setProperty('--n', N);
 
-$('#rooms').innerHTML = ROOMS.map(({ id, name, text, bg, ink, x }, i) => `<article class="room" id="room-${id}" style="--c:${bg};--t:${ink};--x:${x}%"><div class="pic" data-still="media/${id}.jpg"><video muted loop playsinline preload="none" data-src="media/tour/${id}.mp4" aria-hidden="true"></video></div><div class="cap"><h2>${name}</h2><p>${text}</p><button class="btn" data-play="${i}" aria-label="Watch ${name} with sound">Watch<span> with sound</span></button></div></article>`).join('');
+$('#rooms').innerHTML = ROOMS.map(({ id, name, text, bg, ink, x, sec }, i) => `<article class="room${sec ? ' whole' : ''}" id="room-${id}" style="--c:${bg};--t:${ink};--x:${x}%"><div class="pic" data-still="media/${id}.jpg"><video muted loop playsinline preload="none" data-src="media/tour/${id}.mp4" aria-hidden="true"></video></div><div class="cap"><h2>${name}</h2><p>${text}</p><button class="btn" data-play="${i}" aria-label="Watch ${name} with sound">Watch<span> with sound</span></button></div></article>`).join('');
 dots.innerHTML = ROOMS.map(({ name: n }) => `<button aria-label="Go to ${n}" title="${n}"></button>`).join('');
 $('#facts').innerHTML = FACTS.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('');
 const rooms = [...document.querySelectorAll('.room')], vids = rooms.map(r => r.querySelector('video')), btns = [...dots.children];
 
 // five cards from the gallery, held like a hand
 $('#fan').innerHTML = REST.slice(0, 5).map((c, i, a) => `<span style="--c:${c.bg};--t:${c.ink};--x:${c.x}%;--k:${i - (a.length - 1) / 2}"><img src="media/small/${c.id}.jpg" alt="" loading="lazy"><b>${c.name}</b></span>`).join('');
-$('#more p').textContent = `${REST.length} more, one card each. Turn one over and it plays.`;
+$('#more p').textContent = `${REST.length} more, eight seconds each, some just for the joy of it. Turn one over and it plays.`;
 if (!REST.length) $('#more').remove();
 
 /* Scroll. The page opens inside the ball; between films a ball in the next one's colour swallows the screen and lets go again. */

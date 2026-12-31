@@ -1,14 +1,22 @@
-/* Every clip on the site. The first eight are the scroll tour on the home page, the rest hang in the gallery.
-   studio/publish.py reads this list too: thumb is the poster frame, x the part to keep when a picture is cropped. */
+/* Every film on the site. The first eight are the scroll tour on the home page, the rest hang in the gallery.
+   studio/publish.py reads this list too: thumb is the poster frame, x the part to keep when a picture is cropped,
+   sec the length when it is not eight seconds. Those longer films carry titles, so they are never cropped. */
 const CLIPS = [
-  {"id": "door", "name": "Door", "text": "It stands alone in the desert. It does not lead to more desert.", "bg": "#e39a5c", "ink": "#2c0f4a", "thumb": 200, "x": 58},
-  {"id": "donut", "name": "Donut", "text": "Glaze first, then an irresponsible amount of sprinkles.", "bg": "#ff9db0", "ink": "#6b0d36", "thumb": 220, "x": 50},
+  {"id": "route", "name": "Around the world", "text": "Seven flights, 34,508 kilometres, and home to Delhi. Real maps, real distances.", "bg": "#04060d", "ink": "#ffd9b8", "thumb": 290, "x": 50, "sec": 24},
+  {"id": "hush", "name": "Hush", "text": "A pair of headphones, taken apart in the air and put back together.", "bg": "#e3b086", "ink": "#17382d", "thumb": 330, "x": 50, "sec": 20},
+  {"id": "network", "name": "How a machine reads", "text": "A small neural network looks at a handwritten 3. Every line is a real signal inside it.", "bg": "#07040f", "ink": "#ffc98a", "thumb": 590, "x": 50, "sec": 20},
+  {"id": "send", "name": "You tap Send", "text": "Follow one message through the air, under the sea and into another phone.", "bg": "#2a1b5a", "ink": "#ffe08a", "thumb": 425, "x": 50, "sec": 26},
+  {"id": "words", "name": "One word at a time", "text": "What a chatbot really does before it answers you.", "bg": "#1f35e0", "ink": "#ffd23c", "thumb": 255, "x": 50, "sec": 24},
+  {"id": "descent", "name": "Rolling downhill", "text": "How a model learns, as one steel ball looking for the lowest place.", "bg": "#3a0f2a", "ink": "#ffb48a", "thumb": 520, "x": 50, "sec": 18},
   {"id": "watch", "name": "Watch", "text": "Three hundred years of clever, ticking on a wrist.", "bg": "#2b2320", "ink": "#f2c98a", "thumb": 120, "x": 50},
-  {"id": "jelly", "name": "Jellyfish", "text": "Five lamps that learned to swim.", "bg": "#062a4f", "ink": "#ffb4d6", "thumb": 120, "x": 50},
-  {"id": "domino", "name": "Dominoes", "text": "One push, and the whole spiral goes.", "bg": "#f3efe6", "ink": "#c51f4f", "thumb": 150, "x": 50},
-  {"id": "fuzz", "name": "Fuzz", "text": "It grows a coat, opens its eyes, looks around, then shakes it all off.", "bg": "#f585a3", "ink": "#4a0716", "thumb": 110, "x": 50},
+  {"id": "lens", "name": "Lens", "text": "The eye of a camera, narrowing at the light.", "bg": "#241a4a", "ink": "#ffbf94", "thumb": 115, "x": 50},
   {"id": "lanterns", "name": "Lanterns", "text": "Paper, a flame, and a sky full of wishes.", "bg": "#1d2352", "ink": "#ffcf8f", "thumb": 130, "x": 50},
   {"id": "chess", "name": "Chess", "text": "One square forward, and the whole board goes quiet.", "bg": "#d9a066", "ink": "#2a1208", "thumb": 150, "x": 50},
+  {"id": "jelly", "name": "Jellyfish", "text": "Five lamps that learned to swim.", "bg": "#062a4f", "ink": "#ffb4d6", "thumb": 120, "x": 50},
+  {"id": "door", "name": "Door", "text": "It stands alone in the desert. It does not lead to more desert.", "bg": "#e39a5c", "ink": "#2c0f4a", "thumb": 200, "x": 58},
+  {"id": "domino", "name": "Dominoes", "text": "One push, and the whole spiral goes.", "bg": "#f3efe6", "ink": "#c51f4f", "thumb": 150, "x": 50},
+  {"id": "donut", "name": "Donut", "text": "Glaze first, then an irresponsible amount of sprinkles.", "bg": "#ff9db0", "ink": "#6b0d36", "thumb": 220, "x": 50},
+  {"id": "fuzz", "name": "Fuzz", "text": "It grows a coat, opens its eyes, looks around, then shakes it all off.", "bg": "#f585a3", "ink": "#4a0716", "thumb": 110, "x": 50},
   {"id": "rain", "name": "Rain", "text": "The city through a wet window, waiting for the lights to change.", "bg": "#3b2147", "ink": "#ffdcae", "thumb": 100, "x": 50},
   {"id": "diamond", "name": "Diamond", "text": "One stone, turning slowly, throwing colour at everything.", "bg": "#0c2a4d", "ink": "#dff6ff", "thumb": 20, "x": 42},
   {"id": "lotus", "name": "Lotus", "text": "A whole morning of opening, in eight seconds.", "bg": "#2f6b4a", "ink": "#ffd9e6", "thumb": 130, "x": 50},
@@ -21,7 +29,6 @@ const CLIPS = [
   {"id": "beans", "name": "Coffee", "text": "Dark roast, dropped by the handful.", "bg": "#7a3c1c", "ink": "#ffe6cc", "thumb": 100, "x": 50},
   {"id": "city", "name": "Night city", "text": "Every window is somebody still awake.", "bg": "#131a45", "ink": "#ffc46b", "thumb": 150, "x": 50},
   {"id": "piano", "name": "Piano", "text": "Nobody is playing it. It plays anyway.", "bg": "#1b1a2e", "ink": "#ffdca0", "thumb": 180, "x": 45},
-  {"id": "lens", "name": "Lens", "text": "The eye of a camera, narrowing at the light.", "bg": "#241a4a", "ink": "#ffbf94", "thumb": 115, "x": 50},
   {"id": "glass", "name": "Glass", "text": "Eight fluted panes turn around a ball and pull it to pieces.", "bg": "#1c3df0", "ink": "#ffe3f1", "thumb": 95, "x": 50},
   {"id": "silk", "name": "Silk", "text": "A ball drops into satin, and the cloth throws it back.", "bg": "#0a4a3d", "ink": "#d6fff0", "thumb": 60, "x": 50},
   {"id": "pins", "name": "Pins", "text": "A thousand soft pins, and every bounce sends a wave through them.", "bg": "#f7b51f", "ink": "#3a0d2e", "thumb": 70, "x": 50},
