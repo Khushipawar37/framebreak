@@ -71,4 +71,14 @@ def build(s):
     keys = [(0, (-.5, -3.7, .1), (-.55, 0, .12)), (3.8, (-.95, -5.6, .15), (-.95, 0, .02)), (5.6, (-4.2, -3.4, 1.0), (-.2, 1.2, -.05)), (7.6, (-5.2, 1.0, 1.2), (.0, 3.0, -.25)), (9.6, (-5.0, 4.0, 1.3), (.2, 5.9, -.35)), (11.4, (-6.3, 4.6, 1.25), (.2, 8.6, -.5)), (13.4, (-6.0, 5.2, .85), (.35, 10.7, -.75)), (16.2, (-5.5, 5.5, .7), (.3, 10.9, -.72)), (18.2, (-8.8, -3.4, 3.2), (.5, 5.2, -.75)), (20, (-9.3, -3.7, 3.35), (.5, 5.2, -.75))]
     pt = lambda t: np.array((0, np.interp(t, *zip(*foc)), 0)); cam = move(keys, 36, 5.6, pt); cam.data.dof.use_dof = True
 
-if __name__ == '__main__': print('says', P.argmax(), P.max()); run('network', build)
+def track(s):
+    """Where the top of the winning bar is on screen, so the titles can stand a number on it."""
+    import json; from bpy_extras.object_utils import world_to_camera_view as w2c
+    build(s); i = int(P.argmax()); out = []
+    for f in range(stage.N):
+        s.frame_set(f); h = lerp(.06, .06+2.3*float(P[i]), max(0, spring(f/30-T['f3'][1]-.1, .9, 4.5))); a = w2c(s, s.camera, Vector((L3[i][0], LY[3], -1.75+h))); b = w2c(s, s.camera, Vector((L3[i][0], LY[3], -1.15+h))); out.append([round(a.x*1920, 1), round((1-a.y)*1080, 1), round((b.y-a.y)*1080, 1)])
+    json.dump(out, open(f'{WORK}/network.json', 'w'))
+
+if __name__ == '__main__':
+    if sys.argv[1:2] == ['track']: track(reset())
+    else: print('says', P.argmax(), P.max()); run('network', build)

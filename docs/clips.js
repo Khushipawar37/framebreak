@@ -4,7 +4,7 @@
 const CLIPS = [
   {"id": "route", "name": "Around the world", "text": "Seven flights, 34,508 kilometres, and home to Delhi. Real maps, real distances.", "bg": "#04060d", "ink": "#ffd9b8", "thumb": 290, "x": 50, "sec": 24},
   {"id": "hush", "name": "Hush", "text": "A pair of headphones, taken apart in the air and put back together.", "bg": "#e3b086", "ink": "#17382d", "thumb": 330, "x": 50, "sec": 20, "soon": true},
-  {"id": "network", "name": "How a machine reads", "text": "A small neural network looks at a handwritten 3. Every line is a real signal inside it.", "bg": "#07040f", "ink": "#ffc98a", "thumb": 590, "x": 50, "sec": 20, "soon": true},
+  {"id": "network", "name": "How a machine reads", "text": "A small neural network looks at a handwritten 3. Every line is a real signal inside it.", "bg": "#07040f", "ink": "#ffc98a", "thumb": 590, "x": 50, "sec": 20},
   {"id": "send", "name": "You tap Send", "text": "Follow one message through the air, under the sea and into another phone.", "bg": "#2a1b5a", "ink": "#ffe08a", "thumb": 425, "x": 50, "sec": 26},
   {"id": "words", "name": "One word at a time", "text": "What a chatbot really does before it answers you.", "bg": "#1f35e0", "ink": "#ffd23c", "thumb": 255, "x": 50, "sec": 24},
   {"id": "descent", "name": "Rolling downhill", "text": "How a model learns, as one steel ball looking for the lowest place.", "bg": "#3a0f2a", "ink": "#ffb48a", "thumb": 520, "x": 50, "sec": 18},
