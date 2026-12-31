@@ -22,6 +22,6 @@ function draw(t) {
   cnt.querySelector('b').textContent = km(f.km); cnt.style.opacity = ss(S[0] - .1, S[0] + .3, t) * (1 - ss(T1 + .5, T1 + .9, t));
   document.querySelector('#shade').style.opacity = ss(.3, .9, t);
   // names stay pinned to the ground, except the one being announced
-  pins.forEach((p, i) => { const [x, y, v] = f.c[i], here = i ? S[i] : S[0]; const o = ss(.0, .05, v) * ss(here + .8, here + 1.2, t) * (y < 800 || x > 900 ? 1 : 0) * (i === 0 ? 1 - ss(S[7] - .9, S[7] - .5, t) + ss(S[7] + 1.2, S[7] + 1.6, t) : 1); p.style.opacity = o; p.style.transform = `translate(${x + 22}px,${y - 16}px)`; });
+  pins.forEach((p, i) => { const [x, y, v] = f.c[i], here = i ? S[i] : S[0]; const o = ss(.0, .05, v) * ss(here + .8, here + 1.2, t) * (1 - ss(760, 820, y)) * (i === 0 ? 1 - ss(S[7] - .9, S[7] - .5, t) + ss(S[7] + 1.2, S[7] + 1.6, t) : 1); p.style.opacity = o; p.style.transform = `translate(${x + 22}px,${y - 16}px)`; });
 }
 </script>
