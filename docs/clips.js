@@ -7,7 +7,7 @@ const CLIPS = [
   {"id": "network", "name": "How a machine reads", "text": "A small neural network looks at a handwritten 3. Every line is a real signal inside it.", "bg": "#07040f", "ink": "#ffc98a", "thumb": 590, "x": 50, "sec": 20, "soon": true},
   {"id": "send", "name": "You tap Send", "text": "Follow one message through the air, under the sea and into another phone.", "bg": "#2a1b5a", "ink": "#ffe08a", "thumb": 425, "x": 50, "sec": 26},
   {"id": "words", "name": "One word at a time", "text": "What a chatbot really does before it answers you.", "bg": "#1f35e0", "ink": "#ffd23c", "thumb": 255, "x": 50, "sec": 24},
-  {"id": "descent", "name": "Rolling downhill", "text": "How a model learns, as one steel ball looking for the lowest place.", "bg": "#3a0f2a", "ink": "#ffb48a", "thumb": 520, "x": 50, "sec": 18, "soon": true},
+  {"id": "descent", "name": "Rolling downhill", "text": "How a model learns, as one steel ball looking for the lowest place.", "bg": "#3a0f2a", "ink": "#ffb48a", "thumb": 520, "x": 50, "sec": 18},
   {"id": "watch", "name": "Watch", "text": "Three hundred years of clever, ticking on a wrist.", "bg": "#2b2320", "ink": "#f2c98a", "thumb": 120, "x": 50},
   {"id": "lens", "name": "Lens", "text": "The eye of a camera, narrowing at the light.", "bg": "#241a4a", "ink": "#ffbf94", "thumb": 115, "x": 50},
   {"id": "lanterns", "name": "Lanterns", "text": "Paper, a flame, and a sky full of wishes.", "bg": "#1d2352", "ink": "#ffcf8f", "thumb": 130, "x": 50},
